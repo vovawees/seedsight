@@ -133,12 +133,12 @@ public class DungeonFinder extends BlockFinder {
 
         int[] floorCalls = this.getFloorCalls(size, pos);
         Dungeon.Data data = Features.DUNGEON.at(pos.getX(), pos.getY(), pos.getZ(), size, floorCalls, BiomeFixer.swap(biome), heightContext);
-        if (AntiXRay(pos) && Config.get().antiXrayBypass) {
+        if (AntiXRay(pos) && Config.get().antiXrayBypass && !Config.get().passiveMode) {
             if (SeedCracker.get().getDataStorage().baseSeedData.contains(new DataStorage.Entry<>(data, null))) {
                 return result;
             }
             this.cuboids.add(new Cuboid(pos, ARGB.color(255, 0, 0)));
-            Thread floorCallsUpdater = new Thread(() -> {
+            Runnable floorCallsUpdater = () -> {
                 try {
                     //server needs to send the blocks before we do a second check
                     Thread.sleep(2000);
@@ -160,7 +160,7 @@ public class DungeonFinder extends BlockFinder {
                     this.cuboids.clear();
                 }
 
-            });
+            };
             blockUpdateExploit(pos, size, floorCallsUpdater);
         } else if (SeedCracker.get().getDataStorage().addBaseData(data, data::onDataAdded)) {
             this.cuboids.add(new Cuboid(pos, ARGB.color(255, 0, 0)));
@@ -172,7 +172,7 @@ public class DungeonFinder extends BlockFinder {
         return result;
     }
 
-    public void blockUpdateExploit(BlockPos pos, Vec3i size, Thread startCracker) {
+    public void blockUpdateExploit(BlockPos pos, Vec3i size, Runnable startCracker) {
         ArrayList<BlockPos> floorBlocks = new ArrayList<>();
         for (int xo = -size.getX(); xo <= size.getX(); xo++) {
             for (int zo = -size.getZ(); zo <= size.getZ(); zo++) {

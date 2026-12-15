@@ -51,6 +51,9 @@ public class DataStorage {
     public ScheduledSet<Entry<Feature.Data<?>>> baseSeedData = new ScheduledSet<>(SEED_DATA_COMPARATOR);
     public HashedSeedData hashedSeedData = null;
     public BlockUpdateQueue blockUpdateQueue = new BlockUpdateQueue();
+    // Manual marker set with /seedcracker waypoint set; shown as a beacon + HUD distance.
+    public net.minecraft.core.BlockPos waypoint = null;
+    public net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> waypointDimension = null;
     public boolean openGui = false;
     protected TimeMachine timeMachine = new TimeMachine(this);
     protected Set<Consumer<DataStorage>> scheduledData = ConcurrentHashMap.newKeySet();
@@ -219,6 +222,8 @@ public class DataStorage {
         this.baseSeedData = new ScheduledSet<>(SEED_DATA_COMPARATOR);
         this.biomeSeedData = new ScheduledSet<>(null);
         //this.hashedSeedData = null;
+        this.waypoint = null;
+        this.waypointDimension = null;
         this.timeMachine.shouldTerminate = true;
         // Shut the old pool down instead of leaking its threads on every reset/disconnect.
         this.timeMachine.SERVICE.shutdownNow();

@@ -272,7 +272,34 @@ public class TimeMachine {
 
     protected boolean pokeBiomes() {
         if (this.structureSeeds.isEmpty() || this.worldSeeds.size() == 1) return false;
-        if (this.structureSeeds.size() > 1000) return false;
+        if (this.structureSeeds.size() > 1000) {
+            // Hashed-seed resolution is cheap per candidate (unlike the searches
+            // below), so try it even with many structure seed candidates instead
+            // of bailing out entirely.
+            if (this.dataStorage.hashedSeedData != null && this.dataStorage.hashedSeedData.getHashedSeed() != 0) {
+                this.worldSeeds.clear();
+                Log.warn("tmachine.hashedSeedWorldSeedSearch");
+                for (long structureSeed : this.structureSeeds) {
+                    WorldSeed.fromHash(structureSeed, this.dataStorage.hashedSeedData.getHashedSeed()).forEach(worldSeed -> {
+                        this.worldSeeds.add(worldSeed);
+                        Log.printSeed("tmachine.foundWorldSeed", worldSeed);
+                    });
+
+                    if (this.shouldTerminate) {
+                        return false;
+                    }
+                }
+
+                if (!this.worldSeeds.isEmpty()) {
+                    Log.warn("tmachine.worldSeedSearchFinished");
+                    return true;
+                }
+
+                this.dataStorage.hashedSeedData = null;
+                Log.error("tmachine.noResultsRevertingToBiomes");
+            }
+            return false;
+        }
 
         Log.debug("====================================");
 

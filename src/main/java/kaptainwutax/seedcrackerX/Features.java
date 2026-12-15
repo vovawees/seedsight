@@ -1,5 +1,6 @@
 package kaptainwutax.seedcrackerX;
 
+import com.seedfinding.mccore.state.Dimension;
 import com.seedfinding.mccore.version.MCVersion;
 import com.seedfinding.mcfeature.Feature;
 import com.seedfinding.mcfeature.decorator.DesertWell;
@@ -12,6 +13,7 @@ import com.seedfinding.mcfeature.structure.JunglePyramid;
 import com.seedfinding.mcfeature.structure.Monument;
 import com.seedfinding.mcfeature.structure.PillagerOutpost;
 import com.seedfinding.mcfeature.structure.RegionStructure;
+import com.seedfinding.mcfeature.structure.RuinedPortal;
 import com.seedfinding.mcfeature.structure.Shipwreck;
 import com.seedfinding.mcfeature.structure.SwampHut;
 import kaptainwutax.seedcrackerX.cracker.decorator.DeepDungeon;
@@ -39,6 +41,8 @@ public class Features {
     public static PillagerOutpost PILLAGER_OUTPOST;
     public static Igloo IGLOO;
     public static TrialChambers TRIAL_CHAMBERS;
+    public static RuinedPortal RUINED_PORTAL_OVERWORLD;
+    public static RuinedPortal RUINED_PORTAL_NETHER;
 
     public static EndGateway END_GATEWAY;
     public static DesertWell DESERT_WELL;
@@ -60,6 +64,8 @@ public class Features {
         PILLAGER_OUTPOST = safe(STRUCTURE_TYPES, version, Finder.Type.PILLAGER_OUTPOST, PillagerOutpost::new);
         IGLOO = safe(STRUCTURE_TYPES, version, Finder.Type.IGLOO, Igloo::new);
         TRIAL_CHAMBERS = safe(STRUCTURE_TYPES, version, Finder.Type.TRIAL_CHAMBERS, TrialChambers::new);
+        RUINED_PORTAL_OVERWORLD = safe(STRUCTURE_TYPES, version, Finder.Type.RUINED_PORTAL, v -> new RuinedPortal(Dimension.OVERWORLD, v));
+        RUINED_PORTAL_NETHER = safe(Finder.Type.RUINED_PORTAL, version, v -> new RuinedPortal(Dimension.NETHER, v));
 
         END_GATEWAY = safe(Finder.Type.END_GATEWAY, version, EndGateway::new);
         DESERT_WELL = safe(Finder.Type.DESERT_WELL, version, DesertWell::new);

@@ -9,19 +9,23 @@ import java.util.stream.Collectors;
 
 public class FinderControl {
 
-    private final Map<Finder.Type, ConcurrentLinkedQueue<Finder>> activeFinders = new ConcurrentHashMap<>();
+    private final Map<Finder.Type, Queue<Finder>> activeFinders = new ConcurrentHashMap<>();
 
     public void deleteFinders() {
         this.activeFinders.clear();
     }
 
     public List<Finder> getActiveFinders() {
+        return this.getActiveFindersByType().values().stream()
+                .flatMap(Queue::stream).collect(Collectors.toList());
+    }
+
+    public Map<Finder.Type, Queue<Finder>> getActiveFindersByType() {
         this.activeFinders.values().forEach(finders -> {
             finders.removeIf(Finder::isUseless);
         });
 
-        return this.activeFinders.values().stream()
-                .flatMap(Queue::stream).collect(Collectors.toList());
+        return this.activeFinders;
     }
 
     public void addFinder(Finder.Type type, Finder finder) {

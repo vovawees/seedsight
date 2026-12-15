@@ -66,6 +66,10 @@ public abstract class Finder {
         return this.world;
     }
 
+    public List<Cuboid> getCuboids() {
+        return this.cuboids;
+    }
+
     public ChunkPos getChunkPos() {
         return this.chunkPos;
     }
@@ -133,6 +137,7 @@ public abstract class Finder {
         PILLAGER_OUTPOST(OutpostFinder::create, Category.STRUCTURES, Config.get().outpost, "finder.outposts"),
         IGLOO(IglooFinder::create, Category.STRUCTURES, Config.get().igloo, "finder.igloo"),
         TRIAL_CHAMBERS(TrialChambersFinder::create, Category.STRUCTURES, Config.get().trialChambers, "finder.trialChambers"),
+        RUINED_PORTAL(RuinedPortalFinder::create, Category.STRUCTURES, Config.get().ruinedPortal, "finder.ruinedPortals"),
 
         END_PILLARS(EndPillarsFinder::create, Category.DECORATORS, Config.get().endPillars, "finder.endPillars"),
         END_GATEWAY(EndGatewayFinder::create, Category.DECORATORS, Config.get().endGateway, "finder.endGateways"),

@@ -3,14 +3,19 @@ package kaptainwutax.seedcrackerX.finder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import kaptainwutax.seedcrackerX.SeedCracker;
 import kaptainwutax.seedcrackerX.config.Config;
+import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.render.Cuboid;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,6 +37,16 @@ public class FinderQueue {
             Thread.ofPlatform().daemon().factory());
 
     private static final RenderStateDataKey<Set<Cuboid>> CUBOID_SET_KEY = RenderStateDataKey.create(() -> "SeedCrackerX cuboid set");
+
+    private static final int BEACON_ARGB = ARGB.color(255, 200, 64);
+    private static final int WAYPOINT_ARGB = ARGB.color(64, 224, 255);
+
+    private static Cuboid beaconAt(BlockPos center, int argb) {
+        AABB beam = new AABB(
+                center.getX() - 0.3, center.getY() - 64, center.getZ() - 0.3,
+                center.getX() + 0.3, center.getY() + 256, center.getZ() + 0.3);
+        return new Cuboid(beam, argb);
+    }
 
     public FinderControl finderControl = new FinderControl();
 
@@ -77,11 +92,25 @@ public class FinderQueue {
             return;
         }
         Set<Cuboid> cuboids = new HashSet<>();
+        boolean beacons = Config.get().structureBeacons;
         this.finderControl.getActiveFinders().forEach(finder -> {
             if (finder.shouldRender()) {
                 finder.cuboids.forEach(cuboid -> cuboids.add(cuboid.offset(camera)));
+
+                if (beacons && !finder.cuboids.isEmpty()) {
+                    cuboids.add(beaconAt(finder.cuboids.get(0).getCenterPos(), BEACON_ARGB).offset(camera));
+                }
             }
         });
+
+        DataStorage storage = SeedCracker.get().getDataStorage();
+        var player = Minecraft.getInstance().player;
+        if (storage.waypoint != null && player != null
+                && player.level().dimension() == storage.waypointDimension
+                && Config.get().render != Config.RenderType.OFF) {
+            cuboids.add(beaconAt(storage.waypoint, WAYPOINT_ARGB).offset(camera));
+        }
+
         state.setData(CUBOID_SET_KEY, cuboids);
     }
 

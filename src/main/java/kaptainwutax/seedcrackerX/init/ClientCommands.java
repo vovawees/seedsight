@@ -7,8 +7,11 @@ import kaptainwutax.seedcrackerX.command.DataCommand;
 import kaptainwutax.seedcrackerX.command.DatabaseCommand;
 import kaptainwutax.seedcrackerX.command.FinderCommand;
 import kaptainwutax.seedcrackerX.command.GuiCommand;
+import kaptainwutax.seedcrackerX.command.HelpCommand;
+import kaptainwutax.seedcrackerX.command.WaypointCommand;
 import kaptainwutax.seedcrackerX.command.RenderCommand;
 import kaptainwutax.seedcrackerX.command.StatusCommand;
+import kaptainwutax.seedcrackerX.command.StrongholdCommand;
 import kaptainwutax.seedcrackerX.command.VersionCommand;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 
@@ -28,6 +31,9 @@ public class ClientCommands {
     public static GuiCommand GUI;
     public static DatabaseCommand DATABASE;
     public static StatusCommand STATUS;
+    public static HelpCommand HELP;
+    public static WaypointCommand WAYPOINT;
+    public static StrongholdCommand STRONGHOLD;
 
     static {
         COMMANDS.add(RENDER = new RenderCommand());
@@ -38,6 +44,9 @@ public class ClientCommands {
         COMMANDS.add(GUI = new GuiCommand());
         COMMANDS.add(DATABASE = new DatabaseCommand());
         COMMANDS.add(STATUS = new StatusCommand());
+        COMMANDS.add(HELP = new HelpCommand());
+        COMMANDS.add(WAYPOINT = new WaypointCommand());
+        COMMANDS.add(STRONGHOLD = new StrongholdCommand());
     }
 
     public static void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher) {

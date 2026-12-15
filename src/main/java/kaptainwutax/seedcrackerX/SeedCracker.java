@@ -7,9 +7,13 @@ import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.finder.FinderQueue;
 import kaptainwutax.seedcrackerX.init.ClientCommands;
 import kaptainwutax.seedcrackerX.util.Database;
+import kaptainwutax.seedcrackerX.util.HudOverlay;
+import kaptainwutax.seedcrackerX.util.Keybinds;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -33,6 +37,9 @@ public class SeedCracker implements ModInitializer {
                 entrypoints.add(entrypoint.getEntrypoint()));
 
         FinderQueue.registerEvents();
+
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("seedcrackerx", "hud"), new HudOverlay());
+        Keybinds.register();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> ClientCommands.registerCommands(dispatcher));
 

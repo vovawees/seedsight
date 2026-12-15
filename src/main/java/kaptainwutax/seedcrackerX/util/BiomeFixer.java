@@ -9,8 +9,10 @@ import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class BiomeFixer {
 
@@ -48,7 +50,22 @@ public class BiomeFixer {
         //ice_caves (26.4)
     }
 
+    // swap() is called for every finder on every chunk; the registry lookup inside
+    // is identical for a given biome instance, so cache by instance (weakly, since
+    // biome instances belong to a session's registry).
+    private static final Map<net.minecraft.world.level.biome.Biome, Biome> SWAP_CACHE =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
     public static Biome swap(net.minecraft.world.level.biome.Biome biome) {
+        Biome cached = SWAP_CACHE.get(biome);
+        if (cached != null) return cached;
+
+        Biome result = swapUncached(biome);
+        SWAP_CACHE.put(biome, result);
+        return result;
+    }
+
+    private static Biome swapUncached(net.minecraft.world.level.biome.Biome biome) {
         ClientPacketListener clientPacketListener = Minecraft.getInstance().getConnection();
         if (clientPacketListener == null) return Biomes.VOID;
 

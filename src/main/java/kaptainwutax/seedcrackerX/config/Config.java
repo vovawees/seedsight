@@ -30,6 +30,7 @@ public class Config {
     public FeatureToggle outpost = new FeatureToggle(true);
     public FeatureToggle igloo = new FeatureToggle(true);
     public FeatureToggle trialChambers = new FeatureToggle(true);
+    public FeatureToggle ruinedPortal = new FeatureToggle(true);
     public FeatureToggle endPillars = new FeatureToggle(true);
     public FeatureToggle endGateway = new FeatureToggle(false);
     public FeatureToggle dungeon = new FeatureToggle(true);
@@ -43,6 +44,13 @@ public class Config {
     public boolean active = true;
     public boolean debug = false;
     public boolean antiXrayBypass = true;
+    public boolean showHud = true;
+    public boolean structureBeacons = true;
+    // Stealth: when enabled the mod never sends probe packets to the server
+    // (no anti-xray block probing) and behaves purely passively.
+    public boolean passiveMode = false;
+    // Randomizes probe order and pauses between probe bursts.
+    public boolean probeJitter = true;
     private MCVersion version = MCVersion.latest();
     public boolean databaseSubmits = false;
     public boolean anonymusSubmits = false;

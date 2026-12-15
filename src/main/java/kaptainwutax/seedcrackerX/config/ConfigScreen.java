@@ -53,40 +53,62 @@ public class ConfigScreen {
         //=============================CONFIG========================
         ConfigCategory settings = builder.getOrCreateCategory(Component.translatable("settings"));
 
-        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.active"), config.active).setSaveConsumer(val -> config.active = val).build());
-        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.database"), config.databaseSubmits)
-                .setSaveConsumer(val -> config.databaseSubmits = val).build());
-        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.hideNameDatabase"), config.anonymusSubmits).setSaveConsumer(val -> config.anonymusSubmits = val).build());
-        settings.addEntry(eb.startTextDescription(Component.translatable("settings.openDatabase").withStyle(s -> s
-                .withClickEvent(new ClickEvent.OpenUrl(DatabaseCommand.DATABASE_URL))
-                .withHoverEvent(new HoverEvent.ShowText(Component.literal("google sheet")))
-                .withColor(ChatFormatting.BLUE)
-                .withUnderlined(true)
-                .withItalic(true)))
-                .build());
+        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.active"), config.active)
+                .setTooltip(Component.translatable("settings.activeExplained"))
+                .setSaveConsumer(val -> config.active = val).build());
+        settings.addEntry(eb.startEnumSelector(Component.translatable("settings.outline"), Config.RenderType.class, config.render)
+                .setTooltip(Component.translatable("settings.outlineExplained"))
+                .setSaveConsumer(val -> config.render = val).build());
+        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.showHud"), config.showHud)
+                .setSaveConsumer(val -> config.showHud = val).build());
+        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.structureBeacons"), config.structureBeacons)
+                .setSaveConsumer(val -> config.structureBeacons = val).build());
         settings.addEntry(eb.startDropdownMenu(Component.translatable("settings.version"), DropdownMenuBuilder.TopCellElementBuilder.of(config.getVersion(), this::mcVersionFromString))
                 .setSelections(getSupportedVersions())
                 .setSuggestionMode(false)
                 .setDefaultValue(config.getVersion())
                 .setSaveConsumer(config::setVersion)
                 .build());
+        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.passiveMode"), config.passiveMode)
+                .setTooltip(Component.translatable("settings.passiveExplained"))
+                .setSaveConsumer(val -> config.passiveMode = val).build());
+        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.probeJitter"), config.probeJitter)
+                .setTooltip(Component.translatable("settings.probeJitterExplained"))
+                .setSaveConsumer(val -> config.probeJitter = val).build());
 
-        settings.addEntry(eb.startTextDescription(Component.literal("==============")).build());
-
-        settings.addEntry(eb.startTextDescription(Component.translatable("settings.visuals")).build());
-        settings.addEntry(eb.startEnumSelector(Component.translatable("settings.outline"), Config.RenderType.class, config.render).setSaveConsumer(val -> config.render = val).build());
-
-        settings.addEntry(eb.startTextDescription(Component.literal("==============")).build());
-
-        settings.addEntry(eb.startTextDescription((Component.translatable("settings.finderToggles"))).build());
-        for (Finder.Type finder : Finder.Type.values()) {
-            settings.addEntry(eb.startBooleanToggle(Component.translatable(finder.nameKey), finder.enabled.get()).setSaveConsumer(val -> finder.enabled.set(val)).build());
+        ConfigCategory structures = builder.getOrCreateCategory(Component.translatable("category.structures"));
+        for (Finder.Type finder : Finder.Type.getForCategory(Finder.Category.STRUCTURES)) {
+            structures.addEntry(eb.startBooleanToggle(Component.translatable(finder.nameKey), finder.enabled.get()).setSaveConsumer(val -> finder.enabled.set(val)).build());
         }
 
-        settings.addEntry(eb.startTextDescription(Component.literal("==============")).build());
+        ConfigCategory decorators = builder.getOrCreateCategory(Component.translatable("category.decorators"));
+        for (Finder.Type finder : Finder.Type.getForCategory(Finder.Category.DECORATORS)) {
+            decorators.addEntry(eb.startBooleanToggle(Component.translatable(finder.nameKey), finder.enabled.get()).setSaveConsumer(val -> finder.enabled.set(val)).build());
+        }
+        for (Finder.Type finder : Finder.Type.getForCategory(Finder.Category.BIOMES)) {
+            var toggle = eb.startBooleanToggle(Component.translatable(finder.nameKey), finder.enabled.get());
+            if (finder == Finder.Type.BIOME) {
+                toggle.setTooltip(Component.translatable("settings.biomeExplained"));
+            }
+            decorators.addEntry(toggle.setSaveConsumer(val -> finder.enabled.set(val)).build());
+        }
 
-        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.antiXrayMode"), config.antiXrayBypass).setSaveConsumer(val -> config.antiXrayBypass = val).build());
-        settings.addEntry(eb.startTextDescription(Component.translatable("settings.antiAntiXrayExplained")).build());
+        ConfigCategory database = builder.getOrCreateCategory(Component.translatable("category.database"));
+        database.addEntry(eb.startBooleanToggle(Component.translatable("settings.database"), config.databaseSubmits)
+                .setSaveConsumer(val -> config.databaseSubmits = val).build());
+        database.addEntry(eb.startBooleanToggle(Component.translatable("settings.hideNameDatabase"), config.anonymusSubmits)
+                .setSaveConsumer(val -> config.anonymusSubmits = val).build());
+        database.addEntry(eb.startTextDescription(Component.translatable("settings.openDatabase").withStyle(s -> s
+                .withClickEvent(new ClickEvent.OpenUrl(DatabaseCommand.DATABASE_URL))
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal("google sheet")))
+                .withColor(ChatFormatting.BLUE)
+                .withUnderlined(true)
+                .withItalic(true)))
+                .build());
+
+        ConfigCategory advanced = builder.getOrCreateCategory(Component.translatable("category.advanced"));
+        advanced.addEntry(eb.startBooleanToggle(Component.translatable("settings.antiXrayMode"), config.antiXrayBypass).setSaveConsumer(val -> config.antiXrayBypass = val).build());
+        advanced.addEntry(eb.startTextDescription(Component.translatable("settings.antiAntiXrayExplained")).build());
 
         //=============================INFO========================
         ConfigCategory info = builder.getOrCreateCategory(Component.translatable("info"));

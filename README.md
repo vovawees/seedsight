@@ -18,7 +18,7 @@
 
 | Minecraft Version | SeedCrackerX version                                                                                       | Dependencies                                                                                                                                                                                   |
 |-------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 26.4              | [2.16.3](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.3.jar) | [Fabric mod loader 0.20.1+](https://fabricmc.net/use/)                                                                                                                                         |
+| 26.4              | [2.17.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.17.0.jar) | [Fabric mod loader 0.20.1+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.3              | [2.16.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.2.jar) | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.2              | [2.16.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.1/seedcrackerX-2.16.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.1-26.1.2       | [2.16.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.0/seedcrackerX-2.16.0.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
@@ -112,6 +112,7 @@ For cracking, you now need to get 40 bits of liftable structures and 32 regular 
     - Shipwreck - 8 regular and liftable bits
     - Pillager Outpost - 9 liftable bits
     - Ocean Monument - 9 regular bits
+    - Ruined Portal - 9 regular bits (26.4+)
 
 Any combination is valid. For example: 3 shipwrecks, 1 pyramid and 1 igloo.
 You can track your process with "/seed data bits" (look at the bits count for liftable structures)
@@ -161,6 +162,18 @@ If version of your mod is older than 2.13.1, use prefix
   - `/seedcracker status`
 
   Show the full cracking status: collected bits, biome data count, cracker state and candidates, hashed seed availability.
+
+  - `/seedcracker waypoint set|clear`
+
+  Place/remove a waypoint marker at your current position (shown as a beacon and in the HUD).
+
+  - `/seedcracker stronghold`
+
+  Estimate the nearest stronghold from thrown eyes of ender (throw at least 2), set it as waypoint.
+
+  - `/seedcracker help`
+
+  List all commands. Keys: Right Shift toggles the HUD, Right Ctrl opens settings.
 
   - `/seed data restore`
   
