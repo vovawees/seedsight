@@ -45,7 +45,8 @@ dependencies {
 	}
 	include("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}")
 
-	// modImplementation ("com.terraformersmc:modmenu:${project.modmenu_version}") {transitive = false}
+	// Compile-only: the modmenu entrypoint is only loaded when Mod Menu is installed.
+	compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") { transitive = false }
 
 	include implementation("com.seedfinding:mc_math:${project.seedfinding_math_version}") { transitive = false }
 	include implementation("com.seedfinding:mc_seed:${project.seedfinding_seed_version}") { transitive = false }

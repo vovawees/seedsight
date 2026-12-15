@@ -29,7 +29,8 @@ public class DesertWellFinder extends PieceFinder {
     public DesertWellFinder(Level world, ChunkPos chunkPos) {
         super(world, chunkPos, Direction.NORTH, SIZE);
         this.searchPositions = CHUNK_POSITIONS;
-        this.buildStructure();
+        this.initStructureCached(getClass().getName() + "|" + this.facing + "|" + SIZE.getX() + "x" + SIZE.getY() + "x" + SIZE.getZ(),
+                this::buildStructure);
     }
 
     public static List<Finder> create(Level world, ChunkPos chunkPos) {
@@ -51,7 +52,7 @@ public class DesertWellFinder extends PieceFinder {
 
     @Override
     public List<BlockPos> findInChunk() {
-        Biome biome = this.world.getNoiseBiome((this.chunkPos.x() << 2) + 2, 0, (this.chunkPos.z() << 2) + 2).value();
+        Biome biome = this.world.getBiome((this.chunkPos.x() << 2) + 2, 0, (this.chunkPos.z() << 2) + 2).value();
 
         if (!Features.DESERT_WELL.isValidBiome(BiomeFixer.swap(biome))) {
             return new ArrayList<>();

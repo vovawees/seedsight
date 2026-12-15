@@ -39,13 +39,16 @@ public class EndCityFinder extends Finder {
 
             finder.searchPositions = SEARCH_POSITIONS;
 
-            buildStructure(finder);
+            finder.initStructureCached(getClass().getName() + "|" + direction + "|" + size.getX() + "x" + size.getY() + "x" + size.getZ(),
+                    () -> buildStructure(finder));
             this.finders.add(finder);
         });
     }
 
     public static void reloadSearchPositions() {
-        SEARCH_POSITIONS = buildSearchPositions(CHUNK_POSITIONS, pos -> pos.getY() > 90 && pos.getY() < 40);
+        // End city pieces sit on end islands (y ~55-85). The old predicate
+        // (y > 90 && y < 40) could never be true, so the whole chunk was scanned.
+        SEARCH_POSITIONS = buildSearchPositions(CHUNK_POSITIONS, pos -> pos.getY() > 90 || pos.getY() < 40);
     }
 
     public static List<Finder> create(Level world, ChunkPos chunkPos) {
@@ -88,7 +91,7 @@ public class EndCityFinder extends Finder {
 
     @Override
     public List<BlockPos> findInChunk() {
-        Biome biome = this.world.getNoiseBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
+        Biome biome = this.world.getBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
         if (!Features.END_CITY.isValidBiome(BiomeFixer.swap(biome))) return new ArrayList<>();
 
         Map<PieceFinder, List<BlockPos>> result = this.findInChunkPieces();

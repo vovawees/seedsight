@@ -37,7 +37,8 @@ public class OutpostFinder extends Finder {
 
             finder.searchPositions = SEARCH_POSITIONS.get(direction);
 
-            buildStructure(finder);
+            finder.initStructureCached(getClass().getName() + "|" + direction + "|" + size.getX() + "x" + size.getY() + "x" + size.getZ(),
+                    () -> buildStructure(finder));
             this.finders.add(finder);
         });
     }
@@ -71,7 +72,7 @@ public class OutpostFinder extends Finder {
 
     @Override
     public List<BlockPos> findInChunk() {
-        Biome biome = this.world.getNoiseBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
+        Biome biome = this.world.getBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
         if (!Features.PILLAGER_OUTPOST.isValidBiome(BiomeFixer.swap(biome))) return new ArrayList<>();
 
         Map<JigsawFinder, List<BlockPos>> result = this.findInChunkPieces();

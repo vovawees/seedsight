@@ -201,6 +201,18 @@ public class DataStorage {
         return this.biomeSeedData.size() < 7;
     }
 
+    public boolean hasPillarData() {
+        return this.pillarData != null;
+    }
+
+    public int getBiomeDataSize() {
+        return this.biomeSeedData.size();
+    }
+
+    public boolean hasHashedSeed() {
+        return this.hashedSeedData != null;
+    }
+
     public void clear() {
         this.scheduledData = ConcurrentHashMap.newKeySet();
         this.pillarData = null;
@@ -208,6 +220,8 @@ public class DataStorage {
         this.biomeSeedData = new ScheduledSet<>(null);
         //this.hashedSeedData = null;
         this.timeMachine.shouldTerminate = true;
+        // Shut the old pool down instead of leaking its threads on every reset/disconnect.
+        this.timeMachine.SERVICE.shutdownNow();
         this.timeMachine = new TimeMachine(this);
         this.blockUpdateQueue = new BlockUpdateQueue();
     }

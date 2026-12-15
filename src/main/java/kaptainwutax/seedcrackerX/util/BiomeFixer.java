@@ -40,10 +40,12 @@ public class BiomeFixer {
         COMPATREGISTRY.put("stony_peaks", Biomes.TAIGA);
         COMPATREGISTRY.put("mangrove_swamp", Biomes.SWAMP);
 
-        //unsure what to do with those, they'll return THE_VOID for now
+        //unsure what to do with those (cave biomes), they have no seedfinding
+        // equivalent and swap() returns VOID for them; BiomeFinder skips those:
         //dripstone_caves
         //lush_caves
         //deep_dark
+        //ice_caves (26.4)
     }
 
     public static Biome swap(net.minecraft.world.level.biome.Biome biome) {

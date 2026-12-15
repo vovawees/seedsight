@@ -35,7 +35,8 @@ public class IglooFinder extends Finder {
 
             finder.searchPositions = SEARCH_POSITIONS.get(direction);
             //finder.setDebug();
-            buildStructure(finder);
+            finder.initStructureCached(getClass().getName() + "|" + direction + "|" + size.getX() + "x" + size.getY() + "x" + size.getZ(),
+                    () -> buildStructure(finder));
             this.finders.add(finder);
         });
     }

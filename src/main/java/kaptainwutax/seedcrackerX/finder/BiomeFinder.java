@@ -41,13 +41,17 @@ public class BiomeFinder extends Finder {
                 BlockPos blockPos = this.chunkPos.getWorldPosition().offset(x, 0, z);
                 Biome biome;
                 if (Config.get().getVersion().isNewerOrEqualTo(MCVersion.v1_15)) {
-                    biome = this.world.getNoiseBiome(blockPos.getX() >> 2, 0, blockPos.getZ() >> 2).value();
+                    biome = this.world.getBiome(blockPos.getX() >> 2, 0, blockPos.getZ() >> 2).value();
                 } else {
                     biome = this.world.getBiome(blockPos).value();
 
                 }
                 com.seedfinding.mcbiome.biome.Biome otherBiome = BiomeFixer.swap(biome);
-                if (otherBiome == Biomes.THE_VOID) {
+                // Biomes without a seedfinding equivalent (cave biomes like dripstone_caves,
+                // lush_caves, deep_dark or the new ice_caves in 26.4) swap to VOID/THE_VOID.
+                // Storing them would poison every candidate test in pokeBiomes, since the
+                // library biome source can never produce them at this position.
+                if (otherBiome == Biomes.THE_VOID || otherBiome == Biomes.VOID) {
                     continue;
                 }
 

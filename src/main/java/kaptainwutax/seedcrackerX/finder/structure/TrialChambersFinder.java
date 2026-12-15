@@ -42,12 +42,14 @@ public class TrialChambersFinder extends Finder {
         Direction.Plane.HORIZONTAL.forEach(direction -> {
             var finder1 = new JigsawFinder(world, chunkPos, direction, size);
             finder1.searchPositions = SEARCH_POSITIONS.get(direction);
-            buildEnd1(finder1);
+            finder1.initStructureCached(getClass().getName() + "|end1|" + direction + "|" + size.getX() + "x" + size.getY() + "x" + size.getZ(),
+                    () -> buildEnd1(finder1));
             this.finders.add(finder1);
 
             var finder2 = new JigsawFinder(world, chunkPos, direction, size);
             finder2.searchPositions = SEARCH_POSITIONS.get(direction);
-            buildEnd2(finder2);
+            finder2.initStructureCached(getClass().getName() + "|end2|" + direction + "|" + size.getX() + "x" + size.getY() + "x" + size.getZ(),
+                    () -> buildEnd2(finder2));
             this.finders.add(finder2);
         });
     }
@@ -195,7 +197,7 @@ public class TrialChambersFinder extends Finder {
 
     @Override
     public List<BlockPos> findInChunk() {
-        Biome biome = this.world.getNoiseBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
+        Biome biome = this.world.getBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
         // TODO: replace with following once deep dark is implemented
         // if (!Features.TRIAL_CHAMBERS.isValidBiome(BiomeFixer.swap(biome))) return new ArrayList<>();
         if (Minecraft.getInstance().level.registryAccess().lookup(Registries.BIOME).get().getKey(biome).equals(Biomes.DEEP_DARK)) return new ArrayList<>();

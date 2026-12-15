@@ -18,6 +18,7 @@
 
 | Minecraft Version | SeedCrackerX version                                                                                       | Dependencies                                                                                                                                                                                   |
 |-------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 26.4              | [2.16.3](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.3.jar) | [Fabric mod loader 0.20.1+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.3              | [2.16.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.2.jar) | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.2              | [2.16.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.1/seedcrackerX-2.16.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
 | 26.1-26.1.2       | [2.16.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.0/seedcrackerX-2.16.0.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
@@ -96,7 +97,9 @@ Dungeon cracking, fungus cracking don't work anymore.
 
 ### Overworld
 
-Go to the config menu via "/seedcracker gui" (1.19.3+) or "/seed gui" (before 1.19.3) and make sure that Emeralds, Gateways, Biomes, Desert wells and Warped fungi are disabled since they aren't updated and can give wrong data.
+Go to the config menu via "/seedcracker gui" (1.19.3+) or "/seed gui" (before 1.19.3) and make sure that Emeralds, Gateways, Desert wells and Warped fungi are disabled since they aren't updated and can give wrong data.
+
+On 26.4+ multiplayer the server no longer sends the hashed seed to the client, so keep the Biomes finder enabled there: the search then finishes via biome data (7+ distinct biomes, see `/seedcracker status`).
 
 For cracking, you now need to get 40 bits of liftable structures and 32 regular bits from the listed ones:
 
@@ -155,6 +158,10 @@ If version of your mod is older than 2.13.1, use prefix
   Normal bits are used for end pillar + structure cracking. Cracking starts at 32 bits.
   Lifting bits are used for liftable structure cracking. Cracking starts at 40 bits.
   
+  - `/seedcracker status`
+
+  Show the full cracking status: collected bits, biome data count, cracker state and candidates, hashed seed availability.
+
   - `/seed data restore`
   
   When you leave a world, the mod will save currently collected structure information in a file of the .minecraft/config directory.

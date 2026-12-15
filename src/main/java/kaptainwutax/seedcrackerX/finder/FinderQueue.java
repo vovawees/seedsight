@@ -27,7 +27,9 @@ public class FinderQueue {
 
     private final static FinderQueue INSTANCE = new FinderQueue();
     private static final Logger log = LoggerFactory.getLogger(FinderQueue.class);
-    private final ExecutorService SERVICE = Executors.newFixedThreadPool(5, Thread.ofPlatform().daemon().factory());
+    private final ExecutorService SERVICE = Executors.newFixedThreadPool(
+            Math.max(2, Runtime.getRuntime().availableProcessors()),
+            Thread.ofPlatform().daemon().factory());
 
     private static final RenderStateDataKey<Set<Cuboid>> CUBOID_SET_KEY = RenderStateDataKey.create(() -> "SeedCrackerX cuboid set");
 
@@ -39,7 +41,9 @@ public class FinderQueue {
 
     public static void registerEvents() {
         LevelRenderEvents.END_EXTRACTION.register(levelExtractionContext -> FinderQueue.get().extractCuboids(levelExtractionContext.levelState(), levelExtractionContext.camera()));
-        LevelRenderEvents.END_MAIN.register(levelRenderContext -> FinderQueue.get().renderCuboids(levelRenderContext.submitNodeCollector(), levelRenderContext.poseStack(), levelRenderContext.levelState()));
+        // 26.4: submit collection moved out of the render-pass context into COLLECT_SUBMITS,
+        // whose context carries the SubmitNodeCollector and PoseStack.
+        LevelRenderEvents.COLLECT_SUBMITS.register(levelSubmitContext -> FinderQueue.get().renderCuboids(levelSubmitContext.submitNodeCollector(), levelSubmitContext.poseStack(), levelSubmitContext.levelState()));
     }
 
     public static FinderQueue get() {

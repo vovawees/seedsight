@@ -36,7 +36,8 @@ public class MonumentFinder extends Finder {
 
         finder.searchPositions = SEARCH_POSITIONS;
 
-        buildStructure(finder);
+        finder.initStructureCached(getClass().getName() + "|" + Direction.NORTH + "|" + size.getX() + "x" + size.getY() + "x" + size.getZ(),
+                () -> buildStructure(finder));
         this.finders.add(finder);
     }
 
@@ -55,7 +56,7 @@ public class MonumentFinder extends Finder {
 
     @Override
     public List<BlockPos> findInChunk() {
-        Biome biome = this.world.getNoiseBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
+        Biome biome = this.world.getBiome((this.chunkPos.x() << 2) + 2, 64, (this.chunkPos.z() << 2) + 2).value();
         if (BiomeFixer.swap(biome).getCategory() != com.seedfinding.mcbiome.biome.Biome.Category.OCEAN) return new ArrayList<>();
         Map<PieceFinder, List<BlockPos>> result = this.findInChunkPieces();
         List<BlockPos> combinedResult = new ArrayList<>();

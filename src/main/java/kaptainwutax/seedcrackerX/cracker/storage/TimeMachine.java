@@ -29,22 +29,27 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 public class TimeMachine {
     private static final Logger logger = LoggerFactory.getLogger("timeMachine");
 
-    public ExecutorService SERVICE = Executors.newFixedThreadPool(10, Thread.ofPlatform().daemon().factory());
+    // Brute-force workers. The pool gets one extra thread for the orchestrating poke()
+    // call itself, which submits the workers and waits for them.
+    public static final int WORKER_COUNT = Math.max(1, Runtime.getRuntime().availableProcessors());
+    public ExecutorService SERVICE = Executors.newFixedThreadPool(WORKER_COUNT + 1, Thread.ofPlatform().daemon().factory());
     private final LCG inverseLCG = LCG.JAVA.combine(-2);
     public boolean isRunning = false;
     public boolean shouldTerminate = false;
     public List<Integer> pillarSeeds = null;
-    public Set<Long> structureSeeds = new HashSet<>();
+    public Set<Long> structureSeeds = ConcurrentHashMap.newKeySet();
     public Set<Long> worldSeeds = new HashSet<>();
     protected DataStorage dataStorage;
 
@@ -138,8 +143,10 @@ public class TimeMachine {
         // You could first lift on 1L<<18 with %2 since that would be a smaller range
         // Then lift on 1<<19 with those 1<<18 fixed with % 4 and for nextInt(24)
         // You can even do %8 on 1<<20 (however we included shipwreck so only nextInt(20) so 1<<19 is the max here
+        ThreadLocal<ChunkRand> randLocal = ThreadLocal.withInitial(ChunkRand::new);
+
         Stream<Long> lowerBitsStream = LongStream.range(0, 1L << 19).boxed().filter(lowerBits -> {
-            ChunkRand rand = new ChunkRand();
+            ChunkRand rand = randLocal.get();
             for (UniformStructure.Data<?> data : dataList) {
                 rand.setRegionSeed(lowerBits, data.regionX, data.regionZ, data.feature.getSalt(), Config.get().getVersion());
                 if (rand.nextInt(((UniformStructure<?>)data.feature).getOffset()) % 4 != data.offsetX % 4 ||
@@ -157,7 +164,7 @@ public class TimeMachine {
         );
 
         Stream<Long> strutureSeedStream = seedStream.filter(seed -> {
-            ChunkRand rand = new ChunkRand();
+            ChunkRand rand = randLocal.get();
             for (Feature.Data<?> data : cache) {
                 if (!data.testStart(seed, rand)) {
                     return false;
@@ -166,7 +173,7 @@ public class TimeMachine {
             return true;
         });
 
-        this.structureSeeds = strutureSeedStream.parallel().collect(Collectors.toSet());
+        this.structureSeeds = strutureSeedStream.parallel().collect(Collectors.toCollection(ConcurrentHashMap::newKeySet));
 
         if (!this.structureSeeds.isEmpty()) {
             Log.warn("tmachine.structureSeedSearchFinished");
@@ -196,54 +203,58 @@ public class TimeMachine {
             Log.debug("====================================");
             Log.warn("tmachine.lookingForStructureSeeds", pillarSeed);
 
-            AtomicInteger completion = new AtomicInteger();
+            CountDownLatch completion = new CountDownLatch(WORKER_COUNT);
             ProgressListener progressListener = new ProgressListener();
 
-            for (int threadId = 0; threadId < 4; threadId++) {
+            long total = 1L << 32;
+            long chunkSize = total / WORKER_COUNT;
+
+            for (int threadId = 0; threadId < WORKER_COUNT; threadId++) {
                 int fThreadId = threadId;
 
                 SERVICE.submit(() -> {
-                    ChunkRand rand = new ChunkRand();
+                    try {
+                        ChunkRand rand = new ChunkRand();
 
-                    long lower = (long) fThreadId * (1L << 30);
-                    long upper = (long) (fThreadId + 1) * (1L << 30);
+                        long lower = (long) fThreadId * chunkSize;
+                        long upper = fThreadId == WORKER_COUNT - 1 ? total : (long) (fThreadId + 1) * chunkSize;
 
-                    for (long partialWorldSeed = lower; partialWorldSeed < upper && !this.shouldTerminate; partialWorldSeed++) {
-                        if ((partialWorldSeed & ((1 << 27) - 1)) == 0) {
-                            progressListener.addPercent(3.125F, true);
-                        }
-
-                        long seed = this.timeMachine(partialWorldSeed, pillarSeed);
-
-                        boolean matches = true;
-
-                        for (Feature.Data<?> baseSeedDatum : cache) {
-                            if (!baseSeedDatum.testStart(seed, rand)) {
-                                matches = false;
-                                break;
+                        for (long partialWorldSeed = lower; partialWorldSeed < upper && !this.shouldTerminate; partialWorldSeed++) {
+                            if ((partialWorldSeed & ((1 << 27) - 1)) == 0) {
+                                progressListener.addPercent(3.125F, true);
                             }
-                        }
 
-                        if (matches) {
-                            this.structureSeeds.add(seed);
-                            Log.printSeed("foundStructureSeed", seed);
-                        }
+                            long seed = this.timeMachine(partialWorldSeed, pillarSeed);
 
+                            boolean matches = true;
+
+                            for (Feature.Data<?> baseSeedDatum : cache) {
+                                if (!baseSeedDatum.testStart(seed, rand)) {
+                                    matches = false;
+                                    break;
+                                }
+                            }
+
+                            if (matches) {
+                                this.structureSeeds.add(seed);
+                                Log.printSeed("foundStructureSeed", seed);
+                            }
+
+                        }
+                    } finally {
+                        completion.countDown();
                     }
-
-                    completion.getAndIncrement();
                 });
             }
 
-            while (completion.get() != 4) {
+            while (true) {
                 try {
-                    Thread.sleep(50);
+                    completion.await();
+                    break;
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-
-                if (this.shouldTerminate) {
-                    return false;
+                    if (this.shouldTerminate) {
+                        return false;
+                    }
                 }
             }
 
@@ -342,62 +353,63 @@ public class TimeMachine {
         Log.warn("tmachine.biomeWorldSeedSearch", this.dataStorage.biomeSeedData.size());
         Log.warn("tmachine.fuzzyBiomeSearch");
         MCVersion version = Config.get().getVersion();
-        for (long structureSeed : this.structureSeeds) {
-            for (long worldSeed : StructureSeed.toRandomWorldSeeds(structureSeed)) {
-                OverworldBiomeSource source = new OverworldBiomeSource(version, worldSeed);
 
-                boolean matches = true;
+        // Snapshot the biome data so finder threads adding data concurrently
+        // cannot disturb the parallel search below.
+        List<DataStorage.Entry<BiomeData>> biomeData = new ArrayList<>();
+        this.dataStorage.biomeSeedData.forEach(biomeData::add);
 
-                for (DataStorage.Entry<BiomeData> e : this.dataStorage.biomeSeedData) {
-                    if (!e.data.test(source)) {
-                        matches = false;
-                        break;
+        Set<Long> fuzzyFound = this.structureSeeds.parallelStream()
+                .flatMap(structureSeed -> StreamSupport.stream(StructureSeed.toRandomWorldSeeds(structureSeed).spliterator(), false))
+                .filter(worldSeed -> {
+                    if (this.shouldTerminate) return false;
+                    OverworldBiomeSource source = new OverworldBiomeSource(version, worldSeed);
+                    for (DataStorage.Entry<BiomeData> e : biomeData) {
+                        if (!e.data.test(source)) return false;
                     }
-                }
+                    return true;
+                })
+                .collect(Collectors.toCollection(ConcurrentHashMap::newKeySet));
 
-                if (matches) {
-                    this.worldSeeds.add(worldSeed);
-                    Log.printSeed("tmachine.foundWorldSeed", worldSeed);
-                }
-                if (this.shouldTerminate) {
-                    return false;
-                }
-            }
+        if (this.shouldTerminate) {
+            return false;
         }
+
+        this.worldSeeds.addAll(fuzzyFound);
+        fuzzyFound.forEach(worldSeed -> Log.printSeed("tmachine.foundWorldSeed", worldSeed));
 
         if (!this.worldSeeds.isEmpty()) return true;
         if (this.structureSeeds.size() > 10) return false;
         Log.warn("tmachine.deepBiomeSearch");
-        for (long structureSeed : this.structureSeeds) {
-            for (long upperBits = 0; upperBits < 1 << 16 && !this.shouldTerminate; upperBits++) {
-                long worldSeed = (upperBits << 48) | structureSeed;
+        Set<Long> deepFound = this.structureSeeds.parallelStream().flatMap(structureSeed ->
+                LongStream.range(0, 1L << 16).boxed()
+                        .filter(upperBits -> {
+                            if (this.shouldTerminate) return false;
+                            long worldSeed = (upperBits << 48) | structureSeed;
+                            OverworldBiomeSource source = new OverworldBiomeSource(version, worldSeed);
+                            for (DataStorage.Entry<BiomeData> e : biomeData) {
+                                if (!e.data.test(source)) return false;
+                            }
+                            return true;
+                        })
+                        .map(upperBits -> (upperBits << 48) | structureSeed)
+        ).collect(Collectors.toCollection(ConcurrentHashMap::newKeySet));
 
-                OverworldBiomeSource source = new OverworldBiomeSource(version, worldSeed);
+        if (this.shouldTerminate) {
+            return false;
+        }
 
-                boolean matches = true;
-
-                for (DataStorage.Entry<BiomeData> e : this.dataStorage.biomeSeedData) {
-                    if (!e.data.test(source)) {
-                        matches = false;
-                        break;
-                    }
+        this.worldSeeds.addAll(deepFound);
+        int logged = 0;
+        for (long worldSeed : deepFound) {
+            if (logged < 9) {
+                Log.printSeed("tmachine.foundWorldSeed", worldSeed);
+                logged++;
+                if (logged == 9) {
+                    Log.warn("tmachine.printSeedsInConsole");
                 }
-
-                if (matches) {
-                    this.worldSeeds.add(worldSeed);
-                    if (this.worldSeeds.size() < 10) {
-                        Log.printSeed("tmachine.foundWorldSeed", worldSeed);
-                        if (this.worldSeeds.size() == 9) {
-                            Log.warn("tmachine.printSeedsInConsole");
-                        }
-                    } else {
-                        logger.info("Found world seed " + worldSeed);
-                    }
-                }
-
-                if (this.shouldTerminate) {
-                    return false;
-                }
+            } else {
+                logger.info("Found world seed " + worldSeed);
             }
         }
 

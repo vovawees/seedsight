@@ -1,5 +1,6 @@
 package kaptainwutax.seedcrackerX.mixin;
 
+import com.seedfinding.mccore.rand.seed.WorldSeed;
 import kaptainwutax.seedcrackerX.SeedCracker;
 import kaptainwutax.seedcrackerX.config.Config;
 import kaptainwutax.seedcrackerX.config.StructureSave;
@@ -42,7 +43,7 @@ public abstract class ClientPacketListenerMixin {
 
     @Inject(method = "handleLogin", at = @At(value = "TAIL"))
     public void onGameJoin(ClientboundLoginPacket packet, CallbackInfo ci) {
-        newDimension(new HashedSeedData(packet.commonPlayerSpawnInfo().seed()), false);
+        newDimension(false);
         tryDatabase();
         var preloaded = StructureSave.loadStructures();
         if (!preloaded.isEmpty()) {
@@ -52,25 +53,48 @@ public abstract class ClientPacketListenerMixin {
 
     @Inject(method = "handleRespawn", at = @At(value = "TAIL"))
     public void onPlayerRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
-        newDimension(new HashedSeedData(packet.commonPlayerSpawnInfo().seed()), true);
+        newDimension(true);
         tryDatabase();
     }
 
     @Unique
-    private void newDimension(HashedSeedData hashedSeedData, boolean dimensionChange) {
+    private void newDimension(boolean dimensionChange) {
         DimensionType dimension = Minecraft.getInstance().level.dimensionType();
         ReloadFinders.reloadHeight(dimension.minY(), dimension.minY() + dimension.logicalHeight());
 
-        if (SeedCracker.get().getDataStorage().addHashedSeedData(hashedSeedData, DataAddedEvent.POKE_BIOMES) && Config.get().active && dimensionChange) {
-            Log.error(Log.translate("fetchedHashedSeed"));
-            if (Config.get().debug) {
-                Log.error("Hashed seed [" + hashedSeedData.getHashedSeed() + "]");
+        // 26.4: the server no longer sends the hashed seed to the client, so it can only
+        // be captured from the integrated server in singleplayer. In multiplayer the
+        // cracker finishes via biome search instead (see TimeMachine.pokeBiomes).
+        HashedSeedData hashedSeedData = captureHashedSeed();
+        if (hashedSeedData != null) {
+            if (SeedCracker.get().getDataStorage().addHashedSeedData(hashedSeedData, DataAddedEvent.POKE_BIOMES) && Config.get().active && dimensionChange) {
+                Log.error(Log.translate("fetchedHashedSeed"));
+                if (Config.get().debug) {
+                    Log.error("Hashed seed [" + hashedSeedData.getHashedSeed() + "]");
+                }
             }
+        } else {
+            SeedCracker.get().getDataStorage().schedule(DataAddedEvent.POKE_BIOMES::onDataAdded);
         }
     }
 
     @Unique
+    private HashedSeedData captureHashedSeed() {
+        Minecraft client = Minecraft.getInstance();
+        if (client.hasSingleplayerServer() && client.level != null) {
+            var serverLevel = client.getSingleplayerServer().getLevel(client.level.dimension());
+            if (serverLevel != null) {
+                return new HashedSeedData(WorldSeed.toHash(serverLevel.getSeed()));
+            }
+        }
+        return null;
+    }
+
+    @Unique
     private void tryDatabase() {
+        if (SeedCracker.get().getDataStorage().hashedSeedData == null) {
+            return;
+        }
         Long seed = Database.getSeed(this.getConnection().getRemoteAddress().toString(), SeedCracker.get().getDataStorage().hashedSeedData.getHashedSeed());
         if (seed == null) {
             return;

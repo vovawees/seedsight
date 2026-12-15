@@ -18,8 +18,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PieceFinder extends Finder {
+
+    // Templates only depend on the building code, facing and size, never on the world,
+    // so they are built once and shared between all finder instances. findInChunk only
+    // reads the map, which makes sharing safe.
+    private static final Map<String, Map<BlockPos, BlockState>> TEMPLATE_CACHE = new ConcurrentHashMap<>();
 
     private final BoundingBox boundingBox;
     protected Map<BlockPos, BlockState> structure = new LinkedHashMap<>();
@@ -51,6 +57,25 @@ public class PieceFinder extends Finder {
                     0, 0, 0,
                     size.getZ() - 1, size.getY() - 1, size.getX() - 1
             );
+        }
+    }
+
+    /**
+     * Runs {@code builder} to fill {@link #structure} unless an identical template was
+     * already built for {@code key}, in which case the shared template is reused.
+     */
+    public void initStructureCached(String key, Runnable builder) {
+        Map<BlockPos, BlockState> cached = TEMPLATE_CACHE.get(key);
+        if (cached != null) {
+            this.structure = cached;
+            return;
+        }
+
+        builder.run();
+
+        Map<BlockPos, BlockState> previous = TEMPLATE_CACHE.putIfAbsent(key, this.structure);
+        if (previous != null) {
+            this.structure = previous;
         }
     }
 
