@@ -17,14 +17,31 @@
   <img src="https://img.shields.io/badge/License-MIT-success" alt="MIT License">
 </p>
 
-<p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#commands">Commands</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="readmes/READMEru.md">Русский</a>
-</p>
+<table align="center">
+  <tr>
+    <th align="left">At a glance</th>
+    <th align="left"></th>
+  </tr>
+  <tr><td><b>Game</b></td><td>Minecraft Java <b>26.4</b></td></tr>
+  <tr><td><b>Loader</b></td><td>Fabric Loader 0.20.1+</td></tr>
+  <tr><td><b>Java</b></td><td>25 (bundled with the game)</td></tr>
+  <tr><td><b>Languages</b></td><td>English · Русский · Slovenčina (SK)</td></tr>
+  <tr><td><b>Side</b></td><td>Client only</td></tr>
+  <tr><td><b>License</b></td><td>MIT</td></tr>
+</table>
+
+### Contents
+
+- [Quick start](#quick-start)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Commands & keys](#commands--keys)
+- [Supported structures](#supported-structures)
+- [Settings](#settings)
+- [FAQ](#faq)
+- [Building from source](#building-from-source)
+- [Credits](#credits)
 
 ---
 
@@ -38,38 +55,76 @@
    /seedsight auto
    ```
 
-   That's it. Easy mode enables everything (outlines through walls, all finders, biome collection, HUD). From then on you just **fly and explore** — the HUD's last line always tells you the next step, and `/seedsight guide` explains where to look for what.
+   Done. Easy mode enables everything — outlines through walls, all finders, biome collection, HUD. From then on you just **fly and explore**: the HUD's last line always shows the next step, and `/seedsight guide` explains where to look for what.
 
-![SeedSight HUD in game: collected bits, nearest structure with exact coordinates, and the next step](docs/screenshots/hud.png)
+## Screenshots
 
-*Live HUD: progress, nearest found structure with exact coordinates and direction, golden beacons over structures — and the guide line telling you what to do next.*
+<p align="center">
+  <img src="docs/screenshots/hud.png" alt="SeedSight HUD in game" width="100%">
+</p>
+
+*HUD in game: collected bits, nearest structure with exact coordinates and direction, golden beacons — and the guide line telling you the next action.*
+
+<p align="center">
+  <img src="docs/screenshots/menu.png" alt="Minecraft 26.4 title screen with SeedSight installed" width="100%">
+</p>
+
+*SeedSight on the 26.4 title screen (note "Minecraft 26.4 (Modded)" in the corner).*
 
 ## Features
 
-**Guided cracking**
-- `/seedsight auto` — one-click setup of a sane profile (also a toggle in settings)
-- `/seedsight guide` — personalized step-by-step: what you have, what's missing, and which structures can spawn in the biome you are standing in right now
-- HUD "Next:" line — the mod always tells you the single next action
-- Server MC version is detected automatically from the server brand on join
+### Guided cracking — the mod thinks, you fly
 
-**Finding structures fast**
-- XRAY outlines through walls + golden **beacons** over every found structure
-- HUD shows the nearest structure with exact coordinates, distance and compass direction
-- Parallel finders on all CPU cores, cached structure templates, chute-fast chunk scanning
+- **`/seedsight auto`** — one-click setup of a sane profile (also a toggle in settings): mod on, XRAY outlines, HUD, beacons, all structure finders, biome collection, end pillars.
+- **`/seedsight guide`** — a personalized walkthrough computed from your live progress: what you have, what's missing, and **which structures can spawn in the biome you are standing in right now** (checked against the real biome rules of every feature).
+- **HUD "Next:" line** — the single next action, always on screen: find structures → collect biomes → cracker working → done.
+- **Server version auto-detect** — read from the server brand on join (`paper 1.21.4-…`, `spigot …`); no more hunting through the version dropdown.
 
-**Navigation**
-- `/seedsight waypoint set|clear` — personal marker with beacon + HUD distance
-- `/seedsight stronghold` — estimates the nearest stronghold from your thrown eyes of ender and sets it as a waypoint
+### Finding structures fast
 
-**Stealth options**
-- **Passive mode**: the mod never sends a single packet to the server (anti-xray probing off) — safest on strict anti-cheat servers
-- Anti-xray probes are paced at 2 packets/tick (was 100/s) with randomized order and pauses
+- **XRAY outlines through walls** + golden **beacons** (vertical light pillars) over every found structure, so you never lose one from sight.
+- **Nearest structure in the HUD** — name, exact coordinates, distance in meters and compass direction, updated live.
+- **Parallel finders on all CPU cores**, with structure templates built once and shared between instances instead of rebuilt for every chunk.
 
-**Accuracy**
-- Biome data points that have no library equivalent (cave biomes, incl. the new `ice_caves`) are skipped instead of poisoning candidate tests
-- Ruined portals are only accepted when a full template hypothesis is unique — no wrong data, ever
+### Navigation
 
-## Commands
+- **`/seedsight waypoint set|clear`** — personal marker with beacon and HUD distance/direction.
+- **`/seedsight stronghold`** — throw 2+ eyes of ender anywhere; the mod least-squares fits their flight lines, estimates the nearest stronghold and sets it as a waypoint.
+
+### Stealth options
+
+- **Passive mode**: the mod sends *zero* packets to the server — anti-xray probing off, only blocks the server already sent are used. Safest on strict anti-cheat servers.
+- Anti-xray probes (when enabled) are paced to **2 packets/tick** (down from 100/s) with randomized order and pauses between bursts.
+
+### Accuracy guarantees
+
+- Biome samples without a library equivalent (cave biomes, incl. the new 26.4 `ice_caves`) are skipped instead of poisoning every candidate test.
+- Ruined portals are only accepted when a full template match is **unique** — wrong data is never added; terrain damage causes a miss, not a wrong seed.
+
+## How it works
+
+Every structure you find leaks a few bits of the world seed, because its start chunk is derived from the seed. Collect enough bits and the cracker assembles the full 64-bit seed automatically — you only fly and let chunks load.
+
+```mermaid
+flowchart LR
+    A["/seedsight auto"] --> B["Fly & explore"]
+    B --> C["Structures found<br/>outlines + beacons"]
+    C --> D{"Enough bits?"}
+    D -->|no| B
+    D -->|yes| E["Cracker runs<br/>on all cores"]
+    E --> F{"Seed unique?"}
+    F -->|biomes missing| B
+    F -->|yes| G["Seed in chat<br/>click to copy"]
+    style G fill:#2EE66B,color:#000
+```
+
+| Path | You collect | The mod then |
+|---|---|---|
+| **Lifting** (main, 1.18+) | ~5 liftable structures (igloos, pyramids, huts, shipwrecks, outposts — 8–9 bits each) | Recovers structure-seed candidates from positions alone — no server data needed |
+| **Pillars** (End) | 32 regular bits (e.g. 5+ end cities) + return to (0,0) to read obsidian pillar heights | Brute-forces structure seeds from pillars + positions on all cores |
+| **Finish** | 7+ distinct biomes (collected automatically) | Filters the last 16 unknown bits against biome data — also covers 26.4, where servers no longer send the hashed seed |
+
+## Commands & keys
 
 | Command | What it does |
 |---|---|
@@ -90,21 +145,16 @@
 | `/seedsight gui` | Open settings |
 | `/seedsight help` | List of commands |
 
-**Keys:** `Right Shift` — toggle HUD · `Right Ctrl` — open settings (both rebindable in Minecraft controls)
+| Key | Action |
+|---|---|
+| `Right Shift` | Toggle HUD |
+| `Right Ctrl` | Open settings |
 
-## How it works
+Both keys are rebindable in Minecraft's control settings (category *SeedSight*).
 
-Every structure you find leaks a few bits of the world seed (its start chunk depends on the seed). Collect enough bits and the cracker assembles the seed automatically — you only fly and let chunks load.
+## Supported structures
 
-| Path | You collect | The mod then |
-|---|---|---|
-| **Lifting** (main, 1.18+) | ~5 liftable structures (igloos, pyramids, huts, shipwrecks, outposts — 8–9 bits each) | Recovers structure-seed candidates from their positions alone — no server data needed |
-| **Pillars** (End) | 32 regular bits (e.g. 5+ end cities) + return to (0,0) to read obsidian pillar heights | Brute-forces structure seeds from pillars + structure positions on all your CPU cores |
-| **Finish** | 7+ distinct biomes (collected automatically) | Filters the remaining 16 unknown seed bits against biome data — also fixes the 26.4 case where servers no longer send the hashed seed |
-
-Supported structures and where to look:
-
-| Structure | Where | Bits |
+| Structure | Where to look | Bits |
 |---|---|---|
 | Igloo | Snowy biomes | 9 liftable |
 | Desert Pyramid | Deserts | 9 liftable |
@@ -116,7 +166,7 @@ Supported structures and where to look:
 | Ruined Portal | Almost everywhere (overworld + nether) | 9 regular |
 | Trial Chambers | Underground, any biome | 9 regular |
 | End City | End outer islands (+ pillars at 0,0) | 6 regular each |
-| Buried Treasure | Beaches (chest at chunk +9,+9) | 6.6 regular |
+| Buried Treasure | Beaches (chest always at chunk +9,+9) | 6.6 regular |
 | Dungeon | Underground caves | decorator data |
 | End Pillars | Center island of the End | pillar seed |
 
@@ -124,28 +174,63 @@ Supported structures and where to look:
 
 ## Settings
 
-Organized into tabs with explanations on every option: **Settings** (master switch, Easy mode, outlines, HUD, beacons, version, passive/jitter stealth) · **Structures** · **Decorators & biomes** · **Advanced** (anti-xray probing) · **Info** (found seeds, clear data). Config lives in `config/seedsight.json` and can also be opened from Mod Menu if installed.
+Tabs with an explanation tooltip on every option:
+
+- **Settings** — master switch, Easy mode (one click), outlines, HUD, beacons, server version, stealth (passive mode, probe jitter)
+- **Structures** — one toggle per structure finder
+- **Decorators & biomes** — dungeons, gates, ores, wells, fungi, biome collection
+- **Advanced** — anti-xray probing (legacy dungeon floor probing for pre-1.18 version settings)
+- **Info** — found world/structure seeds, pillar data, clear data button
+
+Config file: `config/seedsight.json`. Settings also open from Mod Menu if installed.
 
 ## FAQ
 
-**Nothing is found. What now?**
-Run `/seedsight auto` once, make sure outlines are `XRAY`, then fly high and cover distance — structures only register when their chunks load. `/seedsight guide` will tell you exactly what's missing.
+<details>
+<summary><b>Nothing is found. What now?</b></summary>
 
-**The cracker says "no results".**
-Your data is probably inconsistent (mixed worlds/dimensions with different seeds — common on Paper servers, which generate dimensions from separate seeds). Run `/seedsight data clear` and start over on one world.
+Run `/seedsight auto` once, make sure outlines are set to `XRAY`, then fly high and cover distance — structures only register when their chunks load. `/seedsight guide` will tell you exactly what's missing and where to look.
+</details>
 
-**Do I need to set the MC version manually?**
-No — it's auto-detected from the server brand on join. You can still override it with `/seedsight version <version>` or in settings.
+<details>
+<summary><b>The cracker says "no results".</b></summary>
 
-**Is it detectable?**
-With Passive mode on, the mod sends zero packets and only reads what the server already sent you. Anti-xray probing (when enabled) is paced and jittered, but any packet-sending feature can in principle be noticed by strict anti-cheats — passive mode is the safe choice there.
+Your data is probably inconsistent — mixed worlds or dimensions with different seeds (common on Paper servers, which often generate dimensions from separate seeds). Run `/seedsight data clear` and start over in a single world.
+</details>
 
-**Singleplayer?**
-Works too — the seed is captured from the integrated server and the cracker finishes via the hashed-seed path instantly.
+<details>
+<summary><b>Do I need to set the MC version manually?</b></summary>
+
+No. On join, the mod reads the server brand (e.g. `paper 1.21.4-…`) and sets the version for you. You can still override it any time with `/seedsight version <version>` or in settings. Note: the seedfinding libraries bundled with the mod cover versions up to 1.21.3 for their data tables; for 26.4 worlds those tables are reused (structure salts/spacings have not changed).
+</details>
+
+<details>
+<summary><b>Is it detectable?</b></summary>
+
+With Passive mode on, SeedSight sends zero packets and only reads what the server already sent you. Anti-xray probing (when enabled) is paced and jittered, but any packet-sending feature can in principle be noticed by very strict anti-cheats — passive mode is the safe choice there.
+</details>
+
+<details>
+<summary><b>What about the 26.4 hashed-seed removal?</b></summary>
+
+Since 26.4 the server no longer sends clients the hashed seed, so multiplayer finishing now goes through biome data (7+ distinct biomes, collected automatically by the biome finder — that is why it is on by default). In singleplayer the seed is captured from the integrated server and finishing is instant.
+</details>
+
+<details>
+<summary><b>Does it work in singleplayer?</b></summary>
+
+Yes — the seed is read from the integrated server, structures are found the same way, and the cracker finishes via the hashed-seed path.
+</details>
+
+<details>
+<summary><b>Can it find nether/end seeds?</b></summary>
+
+Structure placement uses the same world seed in every dimension, so nether ruined portals and end cities/pillars feed the same cracker. Caveat: on Paper-like servers dimensions may run on different seeds — collect data in one dimension/world at a time (see "no results" above).
+</details>
 
 ## Building from source
 
-Requires **JDK 25** (Gradle itself does not run on JDK 27 yet):
+Requires **JDK 25** (Gradle 9.9 does not run on JDK 27 yet):
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk   # adjust to your JDK 25 path
