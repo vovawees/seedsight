@@ -76,6 +76,8 @@ public class HudOverlay implements HudElement {
             lines.add(new Line(Component.translatable("hud.stronghold", stronghold.getX(), stronghold.getZ()), WARN_COLOR));
         }
 
+        lines.add(new Line(Guide.nextStep(), WARN_COLOR));
+
         int x = 6;
         int y = 6;
         int lineHeight = font.lineHeight + 2;

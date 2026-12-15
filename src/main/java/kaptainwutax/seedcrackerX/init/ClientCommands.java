@@ -6,7 +6,9 @@ import kaptainwutax.seedcrackerX.command.CrackerCommand;
 import kaptainwutax.seedcrackerX.command.DataCommand;
 import kaptainwutax.seedcrackerX.command.DatabaseCommand;
 import kaptainwutax.seedcrackerX.command.FinderCommand;
+import kaptainwutax.seedcrackerX.command.AutoCommand;
 import kaptainwutax.seedcrackerX.command.GuiCommand;
+import kaptainwutax.seedcrackerX.command.GuideCommand;
 import kaptainwutax.seedcrackerX.command.HelpCommand;
 import kaptainwutax.seedcrackerX.command.WaypointCommand;
 import kaptainwutax.seedcrackerX.command.RenderCommand;
@@ -34,6 +36,8 @@ public class ClientCommands {
     public static HelpCommand HELP;
     public static WaypointCommand WAYPOINT;
     public static StrongholdCommand STRONGHOLD;
+    public static GuideCommand GUIDE;
+    public static AutoCommand AUTO;
 
     static {
         COMMANDS.add(RENDER = new RenderCommand());
@@ -47,6 +51,8 @@ public class ClientCommands {
         COMMANDS.add(HELP = new HelpCommand());
         COMMANDS.add(WAYPOINT = new WaypointCommand());
         COMMANDS.add(STRONGHOLD = new StrongholdCommand());
+        COMMANDS.add(GUIDE = new GuideCommand());
+        COMMANDS.add(AUTO = new AutoCommand());
     }
 
     public static void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher) {

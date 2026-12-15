@@ -45,6 +45,7 @@ public class Config {
     public boolean debug = false;
     public boolean antiXrayBypass = true;
     public boolean showHud = true;
+    public boolean easyMode = false;
     public boolean structureBeacons = true;
     // Stealth: when enabled the mod never sends probe packets to the server
     // (no anti-xray block probing) and behaves purely passively.
@@ -82,6 +83,28 @@ public class Config {
 
     public static Config get() {
         return INSTANCE;
+    }
+
+    /**
+     * One-click profile for players who do not want to configure anything:
+     * mod on, XRAY outlines, all structure finders + biome finder + end pillars on.
+     * Legacy decorators (emerald ore, desert well, warped fungus, end gateway)
+     * stay off because their data is invalid on modern versions.
+     */
+    public static void applyEasyProfile() {
+        Config c = get();
+        c.active = true;
+        c.render = RenderType.XRAY;
+        c.showHud = true;
+        c.structureBeacons = true;
+        c.biome.set(true);
+        c.endPillars.set(true);
+        for (kaptainwutax.seedcrackerX.finder.Finder.Type type
+                : kaptainwutax.seedcrackerX.finder.Finder.Type.getForCategory(kaptainwutax.seedcrackerX.finder.Finder.Category.STRUCTURES)) {
+            type.enabled.set(true);
+        }
+        c.easyMode = true;
+        save();
     }
 
     public MCVersion getVersion() {

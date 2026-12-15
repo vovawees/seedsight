@@ -56,6 +56,15 @@ public class ConfigScreen {
         settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.active"), config.active)
                 .setTooltip(Component.translatable("settings.activeExplained"))
                 .setSaveConsumer(val -> config.active = val).build());
+        settings.addEntry(eb.startBooleanToggle(Component.translatable("settings.easyMode"), config.easyMode)
+                .setTooltip(Component.translatable("settings.easyModeExplained"))
+                .setSaveConsumer(val -> {
+                    if (val) {
+                        Config.applyEasyProfile();
+                    } else {
+                        config.easyMode = false;
+                    }
+                }).build());
         settings.addEntry(eb.startEnumSelector(Component.translatable("settings.outline"), Config.RenderType.class, config.render)
                 .setTooltip(Component.translatable("settings.outlineExplained"))
                 .setSaveConsumer(val -> config.render = val).build());

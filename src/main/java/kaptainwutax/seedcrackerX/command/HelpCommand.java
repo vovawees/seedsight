@@ -20,6 +20,8 @@ public class HelpCommand extends ClientCommand {
             "help.render",
             "help.version",
             "help.waypoint",
+            "help.guide",
+            "help.auto",
             "help.keys"
     };
 

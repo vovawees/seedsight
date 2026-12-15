@@ -43,6 +43,9 @@ public abstract class ClientPacketListenerMixin {
 
     @Inject(method = "handleLogin", at = @At(value = "TAIL"))
     public void onGameJoin(ClientboundLoginPacket packet, CallbackInfo ci) {
+        if (Minecraft.getInstance().getConnection() != null) {
+            SeedCracker.detectServerVersion(Minecraft.getInstance().getConnection().serverBrand());
+        }
         newDimension(false);
         tryDatabase();
         var preloaded = StructureSave.loadStructures();
