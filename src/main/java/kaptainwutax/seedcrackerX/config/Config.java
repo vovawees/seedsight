@@ -18,7 +18,7 @@ import java.io.Reader;
 public class Config {
     private static final Logger logger = LoggerFactory.getLogger("config");
 
-    private static final File file = new File(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().toFile(), "seedcracker.json");
+    private static final File file = new File(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().toFile(), "seedsight.json");
     private static Config INSTANCE = new Config();
     public FeatureToggle buriedTreasure = new FeatureToggle(true);
     public FeatureToggle desertTemple = new FeatureToggle(true);
@@ -53,8 +53,6 @@ public class Config {
     // Randomizes probe order and pauses between probe bursts.
     public boolean probeJitter = true;
     private MCVersion version = MCVersion.latest();
-    public boolean databaseSubmits = false;
-    public boolean anonymusSubmits = false;
 
     public static void save() {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
@@ -64,7 +62,7 @@ public class Config {
         try (FileWriter writer = new FileWriter(file)) {
             gson.toJson(INSTANCE, writer);
         } catch (IOException e) {
-            logger.error("seedcracker couldn't save config", e);
+            logger.error("seedsight couldn't save config", e);
         }
     }
 
@@ -76,7 +74,7 @@ public class Config {
         try (Reader reader = new FileReader(file)) {
             INSTANCE = gson.fromJson(reader, Config.class);
         } catch (Exception e) {
-            logger.error("seedcracker couldn't load config, deleting it...", e);
+            logger.error("seedsight couldn't load config, deleting it...", e);
             file.delete();
         }
     }

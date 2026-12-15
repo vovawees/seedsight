@@ -8,7 +8,6 @@ import kaptainwutax.seedcrackerX.cracker.DataAddedEvent;
 import kaptainwutax.seedcrackerX.cracker.HashedSeedData;
 import kaptainwutax.seedcrackerX.finder.FinderQueue;
 import kaptainwutax.seedcrackerX.finder.ReloadFinders;
-import kaptainwutax.seedcrackerX.util.Database;
 import kaptainwutax.seedcrackerX.util.Log;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -47,7 +46,6 @@ public abstract class ClientPacketListenerMixin {
             SeedCracker.detectServerVersion(Minecraft.getInstance().getConnection().serverBrand());
         }
         newDimension(false);
-        tryDatabase();
         var preloaded = StructureSave.loadStructures();
         if (!preloaded.isEmpty()) {
             Log.warn("foundRestorableStructures", preloaded.size());
@@ -57,7 +55,6 @@ public abstract class ClientPacketListenerMixin {
     @Inject(method = "handleRespawn", at = @At(value = "TAIL"))
     public void onPlayerRespawn(ClientboundRespawnPacket packet, CallbackInfo ci) {
         newDimension(true);
-        tryDatabase();
     }
 
     @Unique
@@ -93,15 +90,4 @@ public abstract class ClientPacketListenerMixin {
         return null;
     }
 
-    @Unique
-    private void tryDatabase() {
-        if (SeedCracker.get().getDataStorage().hashedSeedData == null) {
-            return;
-        }
-        Long seed = Database.getSeed(this.getConnection().getRemoteAddress().toString(), SeedCracker.get().getDataStorage().hashedSeedData.getHashedSeed());
-        if (seed == null) {
-            return;
-        }
-        Log.printSeed("tmachine.foundWorldSeedFromDatabase", seed);
-    }
 }

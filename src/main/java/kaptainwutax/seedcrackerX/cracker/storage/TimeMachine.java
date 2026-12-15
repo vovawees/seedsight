@@ -16,10 +16,7 @@ import kaptainwutax.seedcrackerX.SeedCracker;
 import kaptainwutax.seedcrackerX.config.Config;
 import kaptainwutax.seedcrackerX.cracker.BiomeData;
 import kaptainwutax.seedcrackerX.cracker.decorator.Decorator;
-import kaptainwutax.seedcrackerX.util.Database;
 import kaptainwutax.seedcrackerX.util.Log;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import org.slf4j.Logger;
@@ -84,16 +81,6 @@ public class TimeMachine {
         if (this.worldSeeds.size() == 1 && !this.shouldTerminate) {
             long seed = worldSeeds.stream().findFirst().get();
             SeedCracker.entrypoints.forEach(entrypoint -> entrypoint.pushWorldSeed(seed));
-            Minecraft client = Minecraft.getInstance();
-            if (Config.get().databaseSubmits && client.getConnection().getOnlinePlayers().size() > 10 &&
-                    !client.getConnection().getConnection().isMemoryConnection()) {
-                Component text = Database.joinFakeServerForAuth();
-                if (text == null) {
-                    Database.handleDatabaseCall(seed);
-                } else {
-                    Log.error(text.getString());
-                }
-            }
         }
     }
 

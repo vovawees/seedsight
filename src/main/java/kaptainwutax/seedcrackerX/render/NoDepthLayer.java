@@ -16,13 +16,13 @@ public final class NoDepthLayer {
     // 26.4: pipelines are built dynamically per OitStage from a LineRenderPipelineVariant.
     // Depth test always passes and depth is not written, so outlines render through walls.
     private static final LineRenderPipelineVariant LINES_NO_DEPTH_VARIANT = new LineRenderPipelineVariant(
-        "seedcrackerx_no_depth",
+        "seedsight_no_depth",
         ColorTargetState.DEFAULT,
         new DepthStencilState(CompareOp.ALWAYS_PASS, false),
         true
     );
 
-    public static final RenderType LINES_NO_DEPTH_LAYER = RenderType.create("seedcrackerx_no_depth",
+    public static final RenderType LINES_NO_DEPTH_LAYER = RenderType.create("seedsight_no_depth",
         RenderSetup.builder(stage -> RenderPipelines.lines(new RenderPipelines.LinesParameters(LINES_NO_DEPTH_VARIANT, stage)))
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
             .createRenderSetup()

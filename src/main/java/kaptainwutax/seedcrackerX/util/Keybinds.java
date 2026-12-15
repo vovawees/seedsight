@@ -19,15 +19,15 @@ public final class Keybinds {
 
     public static void register() {
         KeyMapping.Category category = KeyMapping.Category.register(
-                Identifier.fromNamespaceAndPath("seedcrackerx", "main"));
+                Identifier.fromNamespaceAndPath("seedsight", "main"));
 
         // GLFW key codes: RIGHT_SHIFT = 344, RIGHT_CONTROL = 345.
         toggleHudKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.seedcrackerx.toggle_hud", InputConstants.Type.KEYBOARD, 344, category),
+                new KeyMapping("key.seedsight.toggle_hud", InputConstants.Type.KEYBOARD, 344, category),
                 KeyMappingContext.IN_GAME);
 
         openGuiKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.seedcrackerx.open_gui", InputConstants.Type.KEYBOARD, 345, category),
+                new KeyMapping("key.seedsight.open_gui", InputConstants.Type.KEYBOARD, 345, category),
                 KeyMappingContext.IN_GAME);
 
         ClientTickEvents.END_CLIENT_TICK.register(Keybinds::tick);

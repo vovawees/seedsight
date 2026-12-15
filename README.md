@@ -1,267 +1,159 @@
-## Only this github project and the curseforge page 'SeedCracker_X' are official, all other sources should be treated as potential MALWARE
+<p align="center">
+  <img src="docs/banner.png" alt="SeedSight — guided seed cracking for Minecraft 26.4" width="100%">
+</p>
 
-# SeedCrackerX [![Github All Releases](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+<h1 align="center">SeedSight</h1>
 
-## Readme Language
+<p align="center">
+  <b>Find any world seed — guided, fast, and without manuals.</b><br>
+  Fly around, watch the HUD tell you what to do next, and let the cracker do the math.
+</p>
 
-[中文](readmes/READMEzh.md)
-[Русский](readmes/READMEru.md)
-[Українська](readmes/READMEuk.md)
-[Türkçe](readmes/READMEtr.md)
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-26.4-brightgreen" alt="Minecraft 26.4">
+  <img src="https://img.shields.io/badge/Fabric_Loader-0.20.1%2B-blue" alt="Fabric Loader">
+  <img src="https://img.shields.io/badge/Java-25-orange" alt="Java 25">
+  <img src="https://img.shields.io/github/downloads/vovawees/seedsight/total.svg" alt="Downloads">
+  <img src="https://img.shields.io/badge/License-MIT-success" alt="MIT License">
+</p>
 
-## I'm active on:
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="readmes/READMEru.md">Русский</a>
+</p>
 
-- [My Discord](https://discord.gg/JRmHzqQYfp)
-- [Youtube](https://www.youtube.com/channel/UCby9ZxEjJCqmccQGF3GSYlA)
+---
 
-# Version Tab
+## Quick start
 
-| Minecraft Version | SeedCrackerX version                                                                                       | Dependencies                                                                                                                                                                                   |
-|-------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 26.4              | [2.17.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.17.1.jar) | [Fabric mod loader 0.20.1+](https://fabricmc.net/use/)                                                                                                                                         |
-| 26.3              | [2.16.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.2.jar) | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 26.2              | [2.16.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.1/seedcrackerX-2.16.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 26.1-26.1.2       | [2.16.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.0/seedcrackerX-2.16.0.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.11           | [2.15.6](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.6/seedcrackerX-2.15.6.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.9-1.21.10    | [2.15.5](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.5/seedcrackerX-2.15.5.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.6-1.21.8     | [2.15.4](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.4/seedcrackerX-2.15.4.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.5            | [2.15.3](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.3/seedcrackerX-2.15.3.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.4            | [2.15.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.2/seedcrackerX-2.15.2.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.2-1.21.3     | [2.15.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.1/seedcrackerX-2.15.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21-1.21.1       | [2.15.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.0/seedcrackerX-2.15.0.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20.6            | [2.14.7](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.7/seedcrackerX-2.14.7.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20.4            | [2.14.6](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.6/seedcrackerX-2.14.6.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20.2            | [2.14.5](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.5/seedcrackerX-2.14.5.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20-1.20.1       | [2.14.4](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.4/seedcrackerX-2.14.4.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.19.4            | [2.14.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.2/seedcrackerX-2.14.2.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.19.3            | [2.13.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.13.1/seedcrackerX-2.13.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.19-1.19.2       | [2.13](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.13/seedcrackerX-2.13.jar)           | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.18.2            | [2.12](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.12/seedcrackerX-2.12.jar)           | [Fabric mod loader](https://fabricmc.net/use/)                                                                                                                                                 | 
-| 1.18-1.18.1       | [2.11.4](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.11.4/seedcrackerX-2.11.4.jar)     | [Fabric mod loader](https://fabricmc.net/use/)                                                                                                                                                 |
-| 1.17-1.17.1       | [2.10.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.10.1/seedcrackerX-2.10.1.jar)     | [Fabric mod loader](https://fabricmc.net/use/)                                                                                                                                                 |
-| 1.16.5            | [2.7](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.7.1/seedcrackerX-0.2.7.jar)          | [Fabric mod loader](https://fabricmc.net/use/), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api),  [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu/files) |
+1. Install **[Fabric Loader 0.20.1+](https://fabricmc.net/use/)** for **Minecraft 26.4**.
+2. Download `seedsight-1.0.0.jar` from [Releases](https://github.com/vovawees/seedsight/releases) and drop it into your `mods` folder.
+3. Join a world and type:
 
-I now also [publish on CurseForge](https://www.curseforge.com/minecraft/mc-mods/seedcracker-x).
+   ```
+   /seedsight auto
+   ```
 
-## Installation
+   That's it. Easy mode enables everything (outlines through walls, all finders, biome collection, HUD). From then on you just **fly and explore** — the HUD's last line always tells you the next step, and `/seedsight guide` explains where to look for what.
 
-Download and install the [fabric mod loader](https://fabricmc.net/use/)
- 
-Download the latest [release or pre-release](https://github.com/19MisterX98/SeedCrackerX/releases) of SeedCrackerX
-  
-put the .jar file in your mod directory, either %appdata%/.minecraft/mods/ folder for the vanilla launcher or your own instance folder.
-  
-#### Optional
-  
-Download the latest release of [Multiconnect](https://github.com/Earthcomputer/multiconnect/releases) or [ViaFabric](https://modrinth.com/mod/viafabric) to connect to servers on lower MC versions
-  
-## Database
+![SeedSight HUD in game: collected bits, nearest structure with exact coordinates, and the next step](docs/screenshots/hud.png)
 
-Since the mod is used by many people, I have decided to create a Google sheet for server seeds.
-If you enable the database option in the config gui the mod will send cracked seeds from 10+ player servers directly to the Google sheet.
-You also need a minecraft license
+*Live HUD: progress, nearest found structure with exact coordinates and direction, golden beacons over structures — and the guide line telling you what to do next.*
 
-[The Sheet](https://docs.google.com/spreadsheets/d/1tuQiE-0leW88em9OHbZnH-RFNhVqgoHhIt9WQbeqqWw/edit?usp=sharing)
+## Features
 
-# Usage
+**Guided cracking**
+- `/seedsight auto` — one-click setup of a sane profile (also a toggle in settings)
+- `/seedsight guide` — personalized step-by-step: what you have, what's missing, and which structures can spawn in the biome you are standing in right now
+- HUD "Next:" line — the mod always tells you the single next action
+- Server MC version is detected automatically from the server brand on join
 
-## 1.17.X and below
+**Finding structures fast**
+- XRAY outlines through walls + golden **beacons** over every found structure
+- HUD shows the nearest structure with exact coordinates, distance and compass direction
+- Parallel finders on all CPU cores, cached structure templates, chute-fast chunk scanning
 
-### Overworld
+**Navigation**
+- `/seedsight waypoint set|clear` — personal marker with beacon + HUD distance
+- `/seedsight stronghold` — estimates the nearest stronghold from your thrown eyes of ender and sets it as a waypoint
 
-Run around in the world until the mod finds a dungeon. After the mod found one the cracking process starts automatically.
-If it doesn't give you a world seed, you may need to find another dungeon.
+**Stealth options**
+- **Passive mode**: the mod never sends a single packet to the server (anti-xray probing off) — safest on strict anti-cheat servers
+- Anti-xray probes are paced at 2 packets/tick (was 100/s) with randomized order and pauses
 
-### The Nether
-
-Run around in the warped fungus biome until the mod finds big fungus and starts cracking.
-
-### The End
-
-You have to find 5 (or more) end cities or end gateways and then return to the center of the end dimension to obtain the pillar seed, after that cracking should begin.
-
-#### Video guides:
-- [Structures and Endpillars](https://youtu.be/aUuPSZVPH8E?t=462)
-- [warped fungus](https://youtu.be/HKjwgofhKs4)
-
-  ### Supported Decorators
-    - Dungeon
-    - End Gateway
-    - Desert Well
-    - Emerald Ore
-    - Warped Fungus
-
-## 1.18.X and higher
-
-Dungeon cracking, fungus cracking don't work anymore.
-
-### Overworld
-
-Go to the config menu via "/seedcracker gui" (1.19.3+) or "/seed gui" (before 1.19.3) and make sure that Emeralds, Gateways, Desert wells and Warped fungi are disabled since they aren't updated and can give wrong data.
-
-On 26.4+ multiplayer the server no longer sends the hashed seed to the client, so keep the Biomes finder enabled there: the search then finishes via biome data (7+ distinct biomes, see `/seedcracker status`).
-
-For cracking, you now need to get 40 bits of liftable structures and 32 regular bits from the listed ones:
-
-  ### Supported Structures
-  
-    - Igloo - 9 regular and liftable bits
-    - Desert Pyramid - 9 regular and liftable bits
-    - Jungle Temple - 9 regular and liftable bits
-    - Swamp Hut - 9 regular and liftable bits
-    - Shipwreck - 8 regular and liftable bits
-    - Pillager Outpost - 9 liftable bits
-    - Ocean Monument - 9 regular bits
-    - Ruined Portal - 9 regular bits (26.4+)
-
-Any combination is valid. For example: 3 shipwrecks, 1 pyramid and 1 igloo.
-You can track your process with "/seed data bits" (look at the bits count for liftable structures)
-A structure is found when there is an outline around it.
-After you get enough, the cracking process starts automatically. This process takes around 1-5 mins.
-The mod may ask you to find additional structures after this.
-It's more likely to happen with fewer bits and structures of the same type.
-After reducing your structure seeds, the mod will brute force your world seed via dungeon positions or hashed seed.
-
-### The Nether
-
-Fungus cracking don't work anymore, so there are no way to find nether seed using SeedcrackerX, however you can try to crack it yourself by using [Nether_Bedrock_Cracker](https://github.com/19MisterX98/Nether_Bedrock_Cracker)
-    
-### The End
-
-You have to find 5 (or more) end cities (fill up regular bits) and then return to the center of the end dimension to obtain the pillar seed, after that cracking should begin.
-
-- You need to disable end gateways!
+**Accuracy**
+- Biome data points that have no library equivalent (cave biomes, incl. the new `ice_caves`) are skipped instead of poisoning candidate tests
+- Ruined portals are only accepted when a full template hypothesis is unique — no wrong data, ever
 
 ## Commands
 
-If version of your mod is older than 2.13.1, use prefix
- - `/seed` instead of `/seedcracker`
+| Command | What it does |
+|---|---|
+| `/seedsight auto` | One-click easy setup + print the guide |
+| `/seedsight guide` | What you have, what's missing, where to look (by your current biome) |
+| `/seedsight status` | Bits, biome data, cracker state and candidates at a glance |
+| `/seedsight data bits` | Collected base/liftable bits |
+| `/seedsight data clear` | Forget collected data (new world/server) |
+| `/seedsight data restore` | Restore structures saved from a previous session |
+| `/seedsight cracker [ON\|OFF]` | Toggle the whole mod |
+| `/seedsight finder reload` | Rescan loaded chunks for structures |
+| `/seedsight finder type <name> [ON\|OFF]` | Toggle one finder |
+| `/seedsight finder category <name> [ON\|OFF]` | Toggle a whole finder category |
+| `/seedsight render outlines [OFF\|ON\|XRAY]` | Outline render mode |
+| `/seedsight version <version>` | Set the server MC version (auto-detected on join) |
+| `/seedsight waypoint set\|clear` | Marker at your position (beacon + HUD distance) |
+| `/seedsight stronghold` | Estimate stronghold from thrown eyes, set as waypoint |
+| `/seedsight gui` | Open settings |
+| `/seedsight help` | List of commands |
 
-  ### GUI Command
-  - `/seedcracker gui`
-  
-  Opens the config gui where you can modify settings like the server mc-version, all finders, database and rendermode.
-  There are command alternatives for most of this, but they shouldn't be used anymore.
-  
-  ### Finder Reload Command
-  - `/seedcracker finder reload`
+**Keys:** `Right Shift` — toggle HUD · `Right Ctrl` — open settings (both rebindable in Minecraft controls)
 
-  Rescans the loaded Chunks to find structures that weren't found before.
+## How it works
 
-  ### Data Command
-  - `/seedcracker data clear`
-  
-  Clears all the collected data without requiring a relog. This is useful for multi-world servers.
-  
-  - `/seedcracker data bits`
-  
-  Display how many bits of information have been collected.
-  Normal bits are used for end pillar + structure cracking. Cracking starts at 32 bits.
-  Lifting bits are used for liftable structure cracking. Cracking starts at 40 bits.
-  
-  - `/seedcracker status`
+Every structure you find leaks a few bits of the world seed (its start chunk depends on the seed). Collect enough bits and the cracker assembles the seed automatically — you only fly and let chunks load.
 
-  Show the full cracking status: collected bits, biome data count, cracker state and candidates, hashed seed availability.
+| Path | You collect | The mod then |
+|---|---|---|
+| **Lifting** (main, 1.18+) | ~5 liftable structures (igloos, pyramids, huts, shipwrecks, outposts — 8–9 bits each) | Recovers structure-seed candidates from their positions alone — no server data needed |
+| **Pillars** (End) | 32 regular bits (e.g. 5+ end cities) + return to (0,0) to read obsidian pillar heights | Brute-forces structure seeds from pillars + structure positions on all your CPU cores |
+| **Finish** | 7+ distinct biomes (collected automatically) | Filters the remaining 16 unknown seed bits against biome data — also fixes the 26.4 case where servers no longer send the hashed seed |
 
-  - `/seedcracker waypoint set|clear`
+Supported structures and where to look:
 
-  Place/remove a waypoint marker at your current position (shown as a beacon and in the HUD).
+| Structure | Where | Bits |
+|---|---|---|
+| Igloo | Snowy biomes | 9 liftable |
+| Desert Pyramid | Deserts | 9 liftable |
+| Jungle Temple | Jungles | 9 liftable |
+| Swamp Hut | Swamps | 9 liftable |
+| Shipwreck | Oceans, rivers, beaches | 8 liftable |
+| Pillager Outpost | Plains-like biomes | 9 liftable |
+| Ocean Monument | Deep oceans | 9 regular |
+| Ruined Portal | Almost everywhere (overworld + nether) | 9 regular |
+| Trial Chambers | Underground, any biome | 9 regular |
+| End City | End outer islands (+ pillars at 0,0) | 6 regular each |
+| Buried Treasure | Beaches (chest at chunk +9,+9) | 6.6 regular |
+| Dungeon | Underground caves | decorator data |
+| End Pillars | Center island of the End | pillar seed |
 
-  - `/seedcracker stronghold`
+`/seedsight guide` always tells you which of these can spawn in your *current* biome.
 
-  Estimate the nearest stronghold from thrown eyes of ender (throw at least 2), set it as waypoint.
+## Settings
 
-  - `/seedcracker help`
+Organized into tabs with explanations on every option: **Settings** (master switch, Easy mode, outlines, HUD, beacons, version, passive/jitter stealth) · **Structures** · **Decorators & biomes** · **Advanced** (anti-xray probing) · **Info** (found seeds, clear data). Config lives in `config/seedsight.json` and can also be opened from Mod Menu if installed.
 
-  List all commands. Keys: Right Shift toggles the HUD, Right Ctrl opens settings.
+## FAQ
 
-  - `/seed data restore`
-  
-  When you leave a world, the mod will save currently collected structure information in a file of the .minecraft/config directory.
-  After rejoining, you can restore it with this command.
-  
-  
-  ### Debug Command
-  - `/seedcracker cracker debug`
+**Nothing is found. What now?**
+Run `/seedsight auto` once, make sure outlines are `XRAY`, then fly high and cover distance — structures only register when their chunks load. `/seedsight guide` will tell you exactly what's missing.
 
-  Additional info is shown
-  
-  ### Database Command
-  - `/seedcracker database`
-  
-  Opens a [google sheet](https://docs.google.com/spreadsheets/d/1tuQiE-0leW88em9OHbZnH-RFNhVqgoHhIt9WQbeqqWw/edit?usp=sharing) that is maintained by the mod
-  
-## Video Tutorials
+**The cracker says "no results".**
+Your data is probably inconsistent (mixed worlds/dimensions with different seeds — common on Paper servers, which generate dimensions from separate seeds). Run `/seedsight data clear` and start over on one world.
 
-Neil's:
-- [1.15](https://youtu.be/1ChmLi9og8Q)
-- [1.16](https://youtu.be/aUuPSZVPH8E)
+**Do I need to set the MC version manually?**
+No — it's auto-detected from the server brand on join. You can still override it with `/seedsight version <version>` or in settings.
 
-Dyiing's
-- [1.18](https://www.youtube.com/watch?v=tKeEyx7jIE4)
+**Is it detectable?**
+With Passive mode on, the mod sends zero packets and only reads what the server already sent you. Anti-xray probing (when enabled) is paced and jittered, but any packet-sending feature can in principle be noticed by strict anti-cheats — passive mode is the safe choice there.
 
-Mine:
-- [Dungeon cracking & end pillar cracking](https://youtu.be/8ytfZ2MXosY)
-- [Nether cracking](https://youtu.be/HKjwgofhKs4)
-- [Structure cracking](https://youtu.be/UXVrBaOR8H0)
+**Singleplayer?**
+Works too — the seed is captured from the integrated server and the cracker finishes via the hashed-seed path instantly.
 
+## Building from source
 
-## Setting up the Workspace
+Requires **JDK 25** (Gradle itself does not run on JDK 27 yet):
 
--Clone the repository.
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk   # adjust to your JDK 25 path
+./gradlew build
+```
 
--Run `gradlew genSources <idea|eclipse>`.
+The mod jar lands in `build/libs/`. Dev client: `./gradlew runClient`.
 
-## Building the Mod
+## Credits
 
--Update the version in `build.gradle` and `fabric.mod.json`.
-
--Run `gradlew build`.
-
-## API for other mods
-
-- Include seedcracker-api and jitpack in your build.gradle
-
-      repositories {
-          mavenCentral()
-          maven { url "https://jitpack.io" }
-      }
-      
-      dependencies {
-          implementation (include('com.github.19MisterX98.SeedcrackerX:seedcrackerx-api:master-SNAPSHOT')) {transitive = false}
-      }
-
-- Add a class that implements the api interface
-
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
-      
-      import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
-    
-      public class SeedCrackerEP implements SeedCrackerAPI {
-          @Override
-          public void pushWorldSeed(long seed) {
-              //do something
-              Foo.bar(seed)
-          }
-      }
-
-- Tell fabric.mod.json where your entrypoint is
-
-      "entrypoints": {
-        "main": [...],
-        "client": [...],
-        "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
-        ]
-      },
-
-## Contributors
-
-[KaptainWutax](https://github.com/KaptainWutax) - Author of the original mod
-
-[neil](https://www.youtube.com/watch?v=aUuPSZVPH8E) - Video Tutorials
-
-[Nekzuris](https://github.com/Nekzuris) and [ItzSkyReed](https://github.com/ItzSkyReed)  - README
-
-[19MisterX98](https://www.youtube.com/channel/UCby9ZxEjJCqmccQGF3GSYlA) - Author of SeedCrackerX
+SeedSight is a fork of **SeedCrackerX** by [KaptainWutax](https://github.com/KaptainWutax) and [19MisterX98](https://github.com/19MisterX98), based on the [SeedFinding](https://github.com/SeedFinding) libraries — distributed under the MIT license (see `LICENSE`). Maintained by **vovawe**.

@@ -7,7 +7,6 @@ import kaptainwutax.seedcrackerX.config.Config;
 import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.finder.FinderQueue;
 import kaptainwutax.seedcrackerX.init.ClientCommands;
-import kaptainwutax.seedcrackerX.util.Database;
 import kaptainwutax.seedcrackerX.util.HudOverlay;
 import kaptainwutax.seedcrackerX.util.Keybinds;
 import kaptainwutax.seedcrackerX.util.Log;
@@ -36,17 +35,16 @@ public class SeedCracker implements ModInitializer {
         INSTANCE = this;
         Config.load();
         Features.init(Config.get().getVersion());
-        FabricLoader.getInstance().getEntrypointContainers("seedcrackerx", SeedCrackerAPI.class).forEach(entrypoint ->
+        FabricLoader.getInstance().getEntrypointContainers("seedsight", SeedCrackerAPI.class).forEach(entrypoint ->
                 entrypoints.add(entrypoint.getEntrypoint()));
 
         FinderQueue.registerEvents();
 
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("seedcrackerx", "hud"), new HudOverlay());
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("seedsight", "hud"), new HudOverlay());
         Keybinds.register();
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> ClientCommands.registerCommands(dispatcher));
 
-        Database.fetchSeeds();
 
         // The server MC version is auto-detected from the server brand string
         // on join (see ClientPacketListenerMixin), so users never have to hunt

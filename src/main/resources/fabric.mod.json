@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "seedcrackerx",
+  "id": "seedsight",
   "version": "${version}",
-  "name": "SeedCrackerX",
-  "description": "Used for finding the seed of multiplayer or singleplayer worlds.",
+  "name": "SeedSight",
+  "description": "Finds the seed of multiplayer and singleplayer worlds. Guided cracking, HUD, structure outlines and beacons.",
   "authors": [
-    "KaptainWutax",
-    "19MisterX98"
+    "vovawe"
   ],
   "contact": {
-    "issues": "https://github.com/19MisterX98/SeedcrackerX/issues",
-    "sources": "https://github.com/19MisterX98/seedcrackerX/"
+    "homepage": "https://github.com/vovawees/seedsight",
+    "sources": "https://github.com/vovawees/seedsight",
+    "issues": "https://github.com/vovawees/seedsight/issues"
   },
   "license": "MIT",
-  "icon": "assets/seedcrackerx/icon.png",
+  "icon": "assets/seedsight/icon.png",
   "environment": "client",
   "entrypoints": {
     "main": [
@@ -24,9 +24,9 @@
     ]
   },
   "mixins": [
-    "seedcracker.mixins.json"
+    "seedsight.mixins.json"
   ],
-  "accessWidener": "seedcrackerx.aw",
+  "accessWidener": "seedsight.aw",
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": ">=26.4 <26.5",
@@ -39,7 +39,6 @@
     "cloth-config": "*"
   },
   "suggests": {
-    "flamingo": "*",
     "modmenu": "*"
   }
 }

@@ -1,241 +1,159 @@
-# SeedCrackerX [![Github All Releases](https://img.shields.io/github/downloads/19MisterX98/SeedCrackerX/total.svg)]
+<p align="center">
+  <img src="../docs/banner.png" alt="SeedSight — поиск сида мира для Minecraft 26.4" width="100%">
+</p>
 
-## Моя активность:
+<h1 align="center">SeedSight</h1>
 
-[Дискорд](https://discord.gg/JRmHzqQYfp)
-[Ютуб](https://www.youtube.com/channel/UCby9ZxEjJCqmccQGF3GSYlA)
+<p align="center">
+  <b>Найди любой сид мира — с подсказками, быстро и без инструкций.</b><br>
+  Летай, смотри в HUD, что делать дальше, а математику оставь кракеру.
+</p>
 
-# Version Tab
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-26.4-brightgreen" alt="Minecraft 26.4">
+  <img src="https://img.shields.io/badge/Fabric_Loader-0.20.1%2B-blue" alt="Fabric Loader">
+  <img src="https://img.shields.io/github/downloads/vovawees/seedsight/total.svg" alt="Скачивания">
+  <img src="https://img.shields.io/badge/Java-25-orange" alt="Java 25">
+  <img src="https://img.shields.io/badge/License-MIT-success" alt="Лицензия MIT">
+</p>
 
-| Версия Minecraft | Версия SeedCrackerX                                                                                        | Необходимые дополнения                                                                                                                                                                         |
-|------------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 26.4             | [2.17.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.17.1.jar) | [Fabric mod loader 0.20.1+](https://fabricmc.net/use/)                                                                                                                                         |
-| 26.3             | [2.16.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/prerelease/seedcrackerX-2.16.2.jar) | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 26.2             | [2.16.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.1/seedcrackerX-2.16.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 26.1-26.1.2      | [2.16.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.16.0/seedcrackerX-2.16.0.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.11          | [2.15.6](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.6/seedcrackerX-2.15.6.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.9-1.21.10   | [2.15.5](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.5/seedcrackerX-2.15.5.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.6-1.21.8    | [2.15.4](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.4/seedcrackerX-2.15.4.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.5           | [2.15.3](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.3/seedcrackerX-2.15.3.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.4           | [2.15.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.2/seedcrackerX-2.15.2.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21.2-1.21.3    | [2.15.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.1/seedcrackerX-2.15.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.21-1.21.1      | [2.15.0](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.15.0/seedcrackerX-2.15.0.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20.6           | [2.14.7](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.7/seedcrackerX-2.14.7.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20.4           | [2.14.6](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.6/seedcrackerX-2.14.6.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20.2           | [2.14.5](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.5/seedcrackerX-2.14.5.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.20-1.20.1      | [2.14.4](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.4/seedcrackerX-2.14.4.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.19.4           | [2.14.2](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.14.2/seedcrackerX-2.14.2.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.19.3           | [2.13.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.13.1/seedcrackerX-2.13.1.jar)     | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.19-1.19.2      | [2.13](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.13/seedcrackerX-2.13.jar)           | [Fabric mod loader 0.14.0+](https://fabricmc.net/use/)                                                                                                                                         |
-| 1.18.2           | [2.12](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.12/seedcrackerX-2.12.jar)           | [Fabric mod loader](https://fabricmc.net/use/)                                                                                                                                                 | 
-| 1.18-1.18.1      | [2.11.4](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.11.4/seedcrackerX-2.11.4.jar)     | [Fabric mod loader](https://fabricmc.net/use/)                                                                                                                                                 |
-| 1.17-1.17.1      | [2.10.1](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.10.1/seedcrackerX-2.10.1.jar)     | [Fabric mod loader](https://fabricmc.net/use/)                                                                                                                                                 |
-| 1.16.5           | [2.7](https://github.com/19MisterX98/SeedcrackerX/releases/download/2.7.1/seedcrackerX-0.2.7.jar)          | [Fabric mod loader](https://fabricmc.net/use/), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api),  [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu/files) |
+<p align="center">
+  <a href="#быстрый-старт">Быстрый старт</a> ·
+  <a href="#возможности">Возможности</a> ·
+  <a href="#команды">Команды</a> ·
+  <a href="#как-это-работает">Как это работает</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="../README.md">English</a>
+</p>
 
-## Установка
+---
 
-Загрузите и установите [загрузчик fabric](https://fabricmc.net/use/)
- 
-Загрузите последний [релиз или пре-релиз](https://github.com/19MisterX98/SeedCrackerX/releases) SeedCrackerX
-  
-Поместите .jar файл в папку с модами, либо %appdata%/.minecraft/mods/ для ванильного лаунчера, либо папка модов вашей сборки в MultiMC.
-  
-#### Опционально
-  
-Загрузите последний релиз [Multiconnect](https://github.com/Earthcomputer/multiconnect/releases) или [ViaFabric](https://modrinth.com/mod/viafabric) для подключения к серверам на более старых версиях Майнкрафт
-  
-## База данных
+## Быстрый старт
 
-Поскольку мод используется многими людьми, я решил создать google таблицу для серверных сидов.
-Если вы включите опцию базы данных в конфигурации, мод отправит найденные сиды для серверов с 10+ игроками непосредственно в google таблицу.
+1. Установи **[Fabric Loader 0.20.1+](https://fabricmc.net/use/)** для **Minecraft 26.4**.
+2. Скачай `seedsight-1.0.0.jar` из [релизов](https://github.com/vovawees/seedsight/releases) и положи в папку `mods`.
+3. Зайди в мир и введи:
 
-[Таблица](https://docs.google.com/spreadsheets/d/1tuQiE-0leW88em9OHbZnH-RFNhVqgoHhIt9WQbeqqWw/edit?usp=sharing)
+   ```
+   /seedsight auto
+   ```
 
-# Использование
+   Всё. Лёгкий режим включает всё нужное (контуры сквозь стены, все финдеры, сбор биомов, HUD). Дальше просто **летай и исследуй** — последняя строка HUD всегда подсказывает следующий шаг, а `/seedsight guide` объяснит, где что искать.
 
-## 1.17.X и ниже
+![HUD SeedSight в игре: биты, ближайшая структура с точными координатами и подсказка следующего шага](../docs/screenshots/hud.png)
 
-### Верхний мир
+*Живой HUD: прогресс, ближайшая найденная структура с точными координатами и направлением, золотые маяки над структурами — и строка-подсказка, что делать дальше.*
 
-Исследуйте мир, в то время как SeedCrackerX будет находить гробницы со спаунерами. После этого мод автоматически найдет сид.
-Если сид не был найден, возможно вам потробуется другая гробница со спаунером.
+## Возможности
 
-### Нижний мир
+**Управляемый кракинг**
+- `/seedsight auto` — настройка в один клик (также тумблер в настройках)
+- `/seedsight guide` — персональный пошаговый разбор: что собрано, чего не хватает и какие структуры могут спавниться прямо в твоём текущем биоме
+- Строка «Next:» в HUD — мод всегда говорит одно следующее действие
+- Версия MC сервера определяется автоматически при входе (по brand-строке)
 
-Исследуйте искаженный лес до тех пор как SeedCrackerX найдет большие искаженные грибы. После этого мод автоматически найдет сид.
+**Быстрый поиск структур**
+- XRAY-контуры сквозь стены + золотые **маяки** над каждой найденной структурой
+- HUD показывает ближайшую структуру: точные координаты, дистанцию и направление по сторонам света
+- Параллельные финдеры на всех ядрах CPU, кэшированные шаблоны структур, быстрый скан чанков
 
-### Край
+**Навигация**
+- `/seedsight waypoint set|clear` — личная метка с маяком и дистанцией в HUD
+- `/seedsight stronghold` — оценка ближайшей крепости по брошенным глазам Края + метка
 
-Вам необходимо найти 5 (или больше) городов края или шлюзов края и затем вернуться на центральный остров края чтобы получить сид стобов края, После этого будет начат поиск сида.
+**Стелс-опции**
+- **Пассивный режим**: мод вообще не отправляет пакеты на сервер (пробы анти-Xray выключены) — безопаснее всего на серверах со строгим античитом
+- Пробы анти-Xray урезаны до 2 пакетов/тик с перемешиванием порядка и рандомными паузами
 
-#### Видео-Гайды:
-- [Структуры и энд-измерение](https://youtu.be/aUuPSZVPH8E?t=462)
-- [Искаженный гриб](https://youtu.be/HKjwgofhKs4)
-- [На русском языке](https://www.youtube.com/watch?v=u8qKsIvjpx8)
-
-  ### Поддерживаемые декораторы
-    - Гробницы
-    - Шлюзы края
-    - Пустынные колодцы
-    - Изумрудная руда
-    - Искаженные грибы
-
-## 1.18.X и выше
-
-Использование гробниц, искаженных грибов больше невозможно.
-
-### Верхний мир
-
-Зайдите в меню используя "/seedcracker gui" (1.19.3+) или "/seed gui" (before 1.19.3) И убедитесь что изумруды, шлюзы края, Биомы, Пустынные колодцы и искаженные грибы выключены т.к они не были обновлены и могут давать ложные данные.
-
-Для вычисления сида теперь вам нужно 40 битов лифтабильных стуктур и 32 бита обычных из этого списка:
-
-  ### Supported Structures
-  
-    - Иглу - 9 обычных и лифтабильных битов
-    - Пустынная пирамида - 9 обычных и лифтабильных битов
-    - Пирамида в джунглях - 9 обычных и лифтабильных битов
-    - Домик ведьмы - 9 обычных и лифтабильных битов
-    - Кораблекрушение - 8 обычных и лифтабильных битов
-    - Аванпост разбойников - 9 лифтабильных битов
-    - Морской монумент - 9 обычных битов
-
-Любая комбинация возможна. К примеру: 3 затонувших корабля, 1 пирамида и 1 иглу.
-Вы можете отслеживать свой прогресс используя "/seed data bits" (И следить за количеством лифтабильных битов)
-Структура считается найденной если вокруг неё появилась обводка.
-После нахождения досточного количества, процесс поиска начнется автоматически. Обычно процесс занимает 1-5 минут(ы).
-Мод может потребовать найти дополнительные структруры.
-Чаще это происходит если вы находите одинаковые структуры.
-После сокращения сидов, мод начнет процесс грубого поиска используя гробницы или хешированный сид.
-
-  #### Cтруктура не была выделена обводкой
-  Если структура не была выделена обводкой, возможно функция обводки у вас выключена или структура не была обнаружена Это может быть вызвано агрессивным Anti-Xray плагином, тем, что структура была повреждена (Излишние/Недостающие блоки) или генерация мира не ванильная. Если вы уверены, что структура впорядке, и должна быть обнаружена, подойдите вплотную к ней и напишите /seedcracker finder reload.
-
-### Нижний мир
-
-Искаженных грибы больше не работают, поэтому не существует поиска найти сид нижнего мира, однако вы можете попровать найти сид самостоятельно используя данный код [Nether_Bedrock_Cracker](https://github.com/19MisterX98/Nether_Bedrock_Cracker)
-    
-### Край
-
-Вам необходимо найти 5 (или больше) городов края и затем вернуться на центральный остров края чтобы получить сид стобов края, после этого будет начат поиск сида.
-
- - (Внимание! Отключите Шлюзы края!)
+**Точность**
+- Точки биомов без эквивалента в библиотеке (пещерные биомы, включая новый `ice_caves`) пропускаются и не отравляют проверку кандидатов
+- Руины порталов принимаются только при единственной полной гипотезе шаблона — неверных данных не бывает
 
 ## Команды
 
-Если версия вашего мода старше чем 2.13.1 используйте команду
- - `/seed` вместо `/seedcracker`
+| Команда | Что делает |
+|---|---|
+| `/seedsight auto` | Настройка в один клик + печать гида |
+| `/seedsight guide` | Что собрано, чего не хватает, где искать (по текущему биому) |
+| `/seedsight status` | Биты, данные биомов, состояние кракера и кандидаты |
+| `/seedsight data bits` | Собранные обычные/лифтабильные биты |
+| `/seedsight data clear` | Забыть собранные данные (новый мир/сервер) |
+| `/seedsight data restore` | Восстановить структуры из прошлой сессии |
+| `/seedsight cracker [ON\|OFF]` | Включить/выключить мод целиком |
+| `/seedsight finder reload` | Пересканировать загруженные чанки |
+| `/seedsight finder type <имя> [ON\|OFF]` | Переключить один финдер |
+| `/seedsight finder category <имя> [ON\|OFF]` | Переключить целую категорию финдеров |
+| `/seedsight render outlines [OFF\|ON\|XRAY]` | Режим контуров |
+| `/seedsight version <версия>` | Версия MC сервера (определяется сама при входе) |
+| `/seedsight waypoint set\|clear` | Метка на твоей позиции (маяк + дистанция в HUD) |
+| `/seedsight stronghold` | Оценка крепости по глазам, поставить метку |
+| `/seedsight gui` | Открыть настройки |
+| `/seedsight help` | Список команд |
 
-  ### Графический интерфейс
-  - `/seed gui`
-  
-  Открывает графический интерфейс, в котором вы можете изменить такие настройки, как MC версия сервера, средства поиска, база данных и режим отображения.
-  Для большей части этого существуют альтернативные команды, но их более не следует использовать.
-  
-  ### Поисковик
-  - `/seed finder reload`
-  
-  Повторно сканирует загруженные чанки, чтобы найти структуры, которые не были найдены ранее.
+**Клавиши:** `Right Shift` — HUD вкл/выкл · `Right Ctrl` — настройки (назначаются заново в настройках управления Minecraft)
 
-  ### Данные
-  - `/seed data clear`
-  
-  Очищает все собранные данные, не требуя переподключения к серверу. Это полезно для серверов с несколькими мирами.
-  
-  - `/seed data bits`
-  
-  Показывает количество собранных бит информации.
-  
-  - `/seed data restore`
-  
-  Когда вы покинете мир, мод сохранит собранную в данный момент информацию о структурах в директории .minecraft/config.
-  После повторного подключения вы можете восстановить её с помощью этой команды.
-  
-  ### Дебаг
-  - `/seed cracker debug`
+## Как это работает
 
-  Показывает дополнительную информацию
-  
-  ### База данных
-  - `/seed database`
-  
-  Открывает [google таблицу](https://docs.google.com/spreadsheets/d/1tuQiE-0leW88em9OHbZnH-RFNhVqgoHhIt9WQbeqqWw/edit?usp=sharing), которая поддерживается модом
-  
-## Туториалы на русском
+Каждая найденная структура «протекает» несколько бит сида мира (её стартовый чанк зависит от сида). Собери достаточно бит — и кракер сам соберёт сид. Ты только летаешь и даёшь чанкам загружаться.
 
-ItzSkyReed's
-[1.16-1.19.3](https://www.youtube.com/watch?v=u8qKsIvjpx8)
-  
-## Туториалы на английском
+| Путь | Ты собираешь | Мод затем |
+|---|---|---|
+| **Лифтинг** (основной, 1.18+) | ~5 лифтабильных структур (иглу, пирамиды, хижины, корабли, аванпосты — по 8–9 бит) | Восстанавливает кандидатов сидов структур только по их позициям — данные сервера не нужны |
+| **Столбы** (Энд) | 32 обычных бита (напр. 5+ городов Края) + возврат в (0,0) за высотами столбов | Перебирает сиды структур по столбам и позициям на всех ядрах CPU |
+| **Финиш** | 7+ различных биомов (собираются сами) | Отфильтровывает последние 16 неизвестных бит по данным биомов — также закрывает случай 26.4, когда серверы больше не шлют хешированный сид |
 
-Neil:
-- [1.15](https://youtu.be/1ChmLi9og8Q)
-- [1.16](https://youtu.be/aUuPSZVPH8E)
+Поддерживаемые структуры и где искать:
 
-Dyiing's
-- [1.18](https://www.youtube.com/watch?v=tKeEyx7jIE4)
+| Структура | Где | Бит |
+|---|---|---|
+| Иглу | Снежные биомы | 9 лифтабильных |
+| Пирамида пустыни | Пустыни | 9 лифтабильных |
+| Храм джунглей | Джунгли | 9 лифтабильных |
+| Хижина ведьмы | Болота | 9 лифтабильных |
+| Затонувший корабль | Океаны, реки, пляжи | 8 лифтабильных |
+| Аванпост | Равнинные биомы | 9 лифтабильных |
+| Подводный монумент | Глубокие океаны | 9 обычных |
+| Руины портала | Почти везде (мир + Незер) | 9 обычных |
+| Испытательные камеры | Под землёй, любой биом | 9 обычных |
+| Город Края | Внешние острова Энда (+ столбы в 0,0) | по 6 обычных |
+| Зарытое сокровище | Пляжи (сундук в чанке +9,+9) | 6.6 обычных |
+| Подземелье | Подземные пещеры | данные декоратора |
+| Столбы Края | Центральный остров Энда | сид столбов |
 
-Мои:
-- [Dungeon cracking & end pillar cracking](https://youtu.be/8ytfZ2MXosY)
-- [Nether cracking](https://youtu.be/HKjwgofhKs4)
-- [Structure cracking](https://youtu.be/UXVrBaOR8H0)
+`/seedsight guide` всегда подскажет, какие из них могут спавниться в твоём *текущем* биоме.
 
-## Настройка рабочего пространства
+## Настройки
 
-- Клонируйте репозиторий.
+Разнесены по вкладкам с подсказками у каждой опции: **Settings** (главный выключатель, Лёгкий режим, контуры, HUD, маяки, версия, стелс пассив/джитер) · **Structures** · **Decorators & biomes** · **Advanced** (пробы анти-Xray) · **Info** (найденные сиды, сброс данных). Конфиг — `config/seedsight.json`, открывается также через Mod Menu, если он установлен.
 
-- Выполните `gradlew genSources <idea|eclipse>`.
+## FAQ
 
-## Сборка мода
+**Ничего не находится. Что делать?**
+Один раз выполни `/seedsight auto`, убедись, что контуры в режиме `XRAY`, и летай повыше, покрывая расстояние — структуры регистрируются только когда их чанки загрузились. `/seedsight guide` точно скажет, чего не хватает.
 
-- Обновите версию в `build.gradle` и `fabric.mod.json`.
+**Кракер говорит «no results».**
+Скорее всего, данные противоречивы (смешались миры/измерения с разными сидами — часто на Paper, где измерения генерируются от разных сидов). Выполни `/seedsight data clear` и начни заново в одном мире.
 
-- Выполните `gradlew build`.
+**Нужно ли вручную ставить версию MC?**
+Нет — она определяется сама по brand-строке сервера при входе. При желании можно переопределить `/seedsight version <версия>` или в настройках.
 
-## API для других модов
+**Это заметно?**
+В пассивном режиме мод не отправляет ни одного пакета и читает только то, что сервер уже прислал. Пробы анти-Xray (если включены) идут редко и с джиттером, но любая отправляющая пакеты функция в принципе может быть замечена строгими античитами — для таких серверов выбирай пассивный режим.
 
-- Включите seedcracker-api и jitpack в build.gradle
+**А синглплеер?**
+Работает: сид берётся у интегрированного сервера, и кракер мгновенно финиширует по хешированному сиду.
 
-      repositories {
-          mavenCentral()
-          maven { url "https://jitpack.io" }
-      }
-      
-      dependencies {
-          implementation (include('com.github.19MisterX98.SeedcrackerX:seedcrackerx-api:master-SNAPSHOT')) {transitive = false}
-      }
+## Сборка из исходников
 
-- Добавьте класс, реализующий интерфейс api
+Нужен **JDK 25** (сам Gradle на JDK 27 пока не запускается):
 
-      package misterx.myMod.seedManagemnet.SeedCrackerEP
-      
-      import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
-    
-      public class SeedCrackerEP implements SeedCrackerAPI {
-          @Override
-          public void pushWorldSeed(long seed) {
-              //do something
-              Foo.bar(seed)
-          }
-      }
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk   # укажите свой путь к JDK 25
+./gradlew build
+```
 
-- Укажите в fabric.mod.json точку входа
+Jar мода — в `build/libs/`. Дев-клиент: `./gradlew runClient`.
 
-      "entrypoints": {
-        "main": [...],
-        "client": [...],
-        "server": [...],
-        "seedcrackerx": [
-          "misterx.myMod.seedManagemnet.SeedCrackerEP"
-        ]
-      },
+## Авторы
 
-## Контрибуторы
-
-[KaptainWutax](https://github.com/KaptainWutax) - Автор оригинального мода
-
-[neil](https://www.youtube.com/watch?v=aUuPSZVPH8E) - Видео туториалы
-
-[Nekzuris](https://github.com/Nekzuris) и [ItzSkyReed](https://github.com/ItzSkyReed)  - README
-
-[19MisterX98](https://www.youtube.com/channel/UCby9ZxEjJCqmccQGF3GSYlA) - Автор SeedCrackerX
+SeedSight — форк **SeedCrackerX** от [KaptainWutax](https://github.com/KaptainWutax) и [19MisterX98](https://github.com/19MisterX98), на основе библиотек [SeedFinding](https://github.com/SeedFinding) — распространяется по лицензии MIT (см. `LICENSE`). Поддерживает **vovawe**.

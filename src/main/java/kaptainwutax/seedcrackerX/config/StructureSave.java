@@ -27,7 +27,7 @@ import java.util.Scanner;
 public class StructureSave {
     private static final Logger logger = LoggerFactory.getLogger("structureSave");
 
-    public static final Path saveDir = Paths.get(FabricLoader.getInstance().getConfigDir().toFile().toString(), "SeedCrackerX saved structures");
+    public static final Path saveDir = Paths.get(FabricLoader.getInstance().getConfigDir().toFile().toString(), "SeedSight saved structures");
 
     public static void saveStructures(ScheduledSet<DataStorage.Entry<Feature.Data<?>>> baseData) {
         try {
@@ -47,7 +47,7 @@ public class StructureSave {
                 }
             }
         } catch (IOException e) {
-            logger.error("seedcracker couldn't save structures", e);
+            logger.error("seedsight couldn't save structures", e);
         }
     }
 
@@ -74,10 +74,10 @@ public class StructureSave {
                 }
             }
         } catch (FileNotFoundException e) {
-            logger.warn("seedcracker couldn't find a structures file");
+            logger.warn("seedsight couldn't find a structures file");
             return result;
         } catch (IOException e) {
-            logger.error("seedcracker couldn't load previous structures", e);
+            logger.error("seedsight couldn't load previous structures", e);
         }
         return result;
     }
